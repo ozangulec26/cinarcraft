@@ -1,0 +1,61 @@
+{
+ "surum": "1.0",
+ "modAdi": "modsoforosbular v1.0",
+ "launcher": {
+  "surum": "1.0",
+  "win": "CinarCraft.exe",
+  "winSha": "5963285f7b500969fc3752ae8b46e9c367350725bcf4b211aee555f05f1e11b8",
+  "macArm": "cinarcraft-arm64",
+  "macArmSha": "82914a12f8ae739fdb4ed43909969679227d0f24ef27d9e561503288802da71b",
+  "macIntel": "cinarcraft-x86_64",
+  "macIntelSha": "caa40fd9b7fa1256633dd9b824b9ba0a4ea5a1fb447db786a87b05ea2d62890d"
+ },
+ "modlar": [
+  {
+   "ad": "ATi_Structure_V1.4.7_26.3.jar",
+   "sha256": "0e6445bd5240e92298a6f4cc5ed7ececc466e84a55aec7d61278511d355e9247",
+   "sil": []
+  },
+  {
+   "ad": "fabric-api-0.161.0+26.3.jar",
+   "sha256": "86f16178a3cecc887a85a4cfe9a79d92fa7341d8f39b5951a4d6ad800ab657a6",
+   "sil": []
+  },
+  {
+   "ad": "modsoforosbular-v1.0.jar",
+   "sha256": "d47edafcad56aa4045c85556a3aee786d64e729b7e674020658ce0d18e5b402b",
+   "sil": [
+    "modsoforosbular-"
+   ]
+  },
+  {
+   "ad": "swift-dimension-fabric-1.1.0-mc26.3.jar",
+   "sha256": "0154c0f6544027d0ccdcce6d50845d9c5073b2ca27ede1928346c62f623130d3",
+   "sil": []
+  }
+ ],
+ "haberler": [
+  {
+   "t": "Mods Of Orosbular v1.0",
+   "d": "11 Aralık 2026",
+   "renk": 0,
+   "m": [
+    "Görevler: /manhunt menüsündeki Görev Kitabı. Tüm kolay ya da tüm zor görevleri bitirene 30 altın.",
+    "Son şans, ödül avı, bahis (/bahis), oyun sonu ünvanları ve seyirci sabotajı (/sabotaj).",
+    "Tuzak bombaları: Sahte Elmas, Ağ Bombası, Görünmez Tuzak Kapısı.",
+    "Valkyrie Kraliçesi, Orosbular Kulübesi, Türkçe ölüm mesajları, /ts takım sohbeti.",
+    "Müzik diskleri: Meydanı Bırakmam, Felaket MC, DEHA INC. - 7777777."
+   ]
+  },
+  {
+   "t": "Kısayollar ve emote'lar",
+   "d": "10 Aralık 2026",
+   "renk": 40,
+   "m": [
+    "N: /mmenu, M: /manhunt, B: emote menüsü. H/J/Y/V: hızlı emote'lar.",
+    "Herobrine: /herobrinebaslat ve Korkut! ile 30 saniye.",
+    "Terralith ve Lithostitched ile yeni dünya oluşumları."
+   ]
+  }
+ ]
+}
