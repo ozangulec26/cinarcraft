@@ -1,0 +1,12 @@
+#!/bin/sh
+appdir=$(cd "$(dirname "$0")/../Resources" && pwd)
+root=${CINARCRAFT_MINECRAFT:-"$HOME/Library/Application Support/minecraft"}
+[ -d "$root/versions" ] || root="$HOME/.minecraft"
+for java in "$root"/runtime/*/mac-os*/*/jre.bundle/Contents/Home/bin/java /Library/Java/JavaVirtualMachines/*/Contents/Home/bin/java; do
+  [ -x "$java" ] || continue
+  feature=$("$java" -version 2>&1 | head -1 | sed -E 's/.*"([0-9]+).*/\1/')
+  [ "$feature" -ge 17 ] 2>/dev/null || continue
+  exec "$java" -jar "$appdir/CinarCraft.jar" "$@"
+done
+/usr/bin/osascript -e 'display alert "CINARCRAFT" message "Başlatıcı için Java 17 veya üzeri gerekli."'
+exit 1

@@ -2,13 +2,9 @@
  "surum": "1.0",
  "modAdi": "modsoforosbular v1.0",
  "launcher": {
-  "surum": "1.0",
-  "win": "CinarCraft.exe",
-  "winSha": "5963285f7b500969fc3752ae8b46e9c367350725bcf4b211aee555f05f1e11b8",
-  "macArm": "cinarcraft-arm64",
-  "macArmSha": "82914a12f8ae739fdb4ed43909969679227d0f24ef27d9e561503288802da71b",
-  "macIntel": "cinarcraft-x86_64",
-  "macIntelSha": "caa40fd9b7fa1256633dd9b824b9ba0a4ea5a1fb447db786a87b05ea2d62890d"
+  "surum": "1.2.2",
+  "jar": "CinarCraft.jar",
+  "jarSha": "21345cafd998f24e18c39c968dac938b09a708a89ede77e19e86ba676ab1e98d"
  },
  "modlar": [
   {
@@ -34,6 +30,9 @@
    "sil": []
   }
  ],
+ "kaldir": [
+  "cinar_music"
+ ],
  "haberler": [
   {
    "t": "Mods Of Orosbular v1.0",
@@ -45,16 +44,50 @@
     "Tuzak bombaları: Sahte Elmas, Ağ Bombası, Görünmez Tuzak Kapısı.",
     "Valkyrie Kraliçesi, Orosbular Kulübesi, Türkçe ölüm mesajları, /ts takım sohbeti.",
     "Müzik diskleri: Meydanı Bırakmam, Felaket MC, DEHA INC. - 7777777."
+   ],
+   "resim": "news-manhunt-market.jpg"
+  },
+  {
+   "t": "End Güncellemesi",
+   "d": "10 Aralık 2026",
+   "renk": 0,
+   "resim": "news-end.jpg",
+   "m": [
+    "Ender Köylüleriyle takas, Ender Lordu ve End boyutuna özel ağaçlar.",
+    "Renkli Ender toprakları ve End'e uyarlanan yapılar."
    ]
   },
   {
-   "t": "Kısayollar ve emote'lar",
-   "d": "10 Aralık 2026",
+   "t": "Cennet ve End güncellemesi",
+   "resim": "news-cennet-end.jpg",
+   "d": "9 Aralık 2026",
    "renk": 40,
    "m": [
-    "N: /mmenu, M: /manhunt, B: emote menüsü. H/J/Y/V: hızlı emote'lar.",
-    "Herobrine: /herobrinebaslat ve Korkut! ile 30 saniye.",
-    "Terralith ve Lithostitched ile yeni dünya oluşumları."
+    "Cennet: Melekler, 4 farklı güçte Valkyrie, Zeus Arenası ve Zeus'un Şimşeği.",
+    "Güneş, Bulut Kristali ve Yıldırım cevherleri; Gök ağaçları ve odunları.",
+    "End: Ender Köylüleri (takas), Ender Lordu, renkli Ender toprakları ve ağaçları.",
+    "Kendi kasabalarımız ve Moog's yapıları cennete ve End'e uyarlandı."
+   ]
+  },
+  {
+   "t": "Manhunt ve marketler",
+   "resim": "news-manhunt-market.jpg",
+   "d": "8 Aralık 2026",
+   "renk": -60,
+   "m": [
+    "Takım zarı: 4-5-6 kişiye göre otomatik takım dağıtımı.",
+    "Av Pusulası, Portal Pusulası, Korkut! ve yeni iksir simgeleri.",
+    "Demirci şablonlarıyla Gökçelik, Enderit ve Seraf setleri.",
+    "Kahverengi temalı Manhunt menüleri."
+   ]
+  },
+  {
+   "t": "Ay Güncellemesi",
+   "d": "8 Aralık 2026",
+   "renk": 0,
+   "resim": "news-moon.jpg",
+   "m": [
+    "Ay'a yolculuk ve Ay boyutunu keşfetme."
    ]
   }
  ]
