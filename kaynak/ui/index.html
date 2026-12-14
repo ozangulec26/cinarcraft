@@ -1095,11 +1095,11 @@ updateRamTrack();
 
 // ---------- GitHub'dan otomatik güncelleme ----------
 const G_YAZI={guncel:"GÜNCEL",bitti:"Güncelleme indirildi ve kuruldu.",cevrimdisi:"Sunucuya ulaşılamadı.",oyunacik:"Oyun açık, kapatıp tekrar dene.",yeniden:"Başlatıcı güncellendi, yeniden açılıyor..."};
-let gHaberYuklendi=false;
+let gHaberImza="";
 function gGoster(d){
   if(d.paketSurum){paketSurum=String(d.paketSurum).split(".").slice(0,2).join(".");if(mod==="modlu")$("#sad").textContent="ÇınarCraft "+paketSurum;}
   if(d.surum)$("#lsurum").textContent=d.surum;
-  if(d.haberler&&d.haberler.length&&!gHaberYuklendi){gHaberYuklendi=true;NOTLAR=d.haberler;try{kartlar()}catch(e){}}
+  if(d.haberler&&d.haberler.length){const imza=JSON.stringify(d.haberler);if(imza!==gHaberImza){NOTLAR=d.haberler;try{kartlar();gHaberImza=imza}catch(e){}}}
   const p=$("#k-ilerleme");
   if(d.asama=="indiriliyor"||d.asama=="launcher"){
     p.style.display="block";p.querySelector("b").textContent=d.asama=="launcher"?"Başlatıcı güncelleniyor":"Güncelleme indiriliyor";
