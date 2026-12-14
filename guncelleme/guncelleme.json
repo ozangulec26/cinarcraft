@@ -37,6 +37,11 @@
    "ad": "karımoh.jar",
    "sha256": "3970c3293d44130f8bdaecab94f1f091c996220dc04475a95484a592bd068149",
    "sil": []
+  },
+  {
+   "ad": "geckolib-fabric-26.3-5.5.6.jar",
+   "sha256": "68e861d4dbbf0143261503a1e958833d2b9a1a4c91b4887faf28749d66fc1cf3",
+   "sil": []
   }
  ],
  "kaldir": [
