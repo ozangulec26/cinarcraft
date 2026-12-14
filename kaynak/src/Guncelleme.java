@@ -13,7 +13,7 @@ import java.util.*;
  */
 public class Guncelleme {
     static final String DEPO = "https://raw.githubusercontent.com/ozangulec26/cinarcraft/main/guncelleme/";
-    static final String SURUM = "1.2.2"; // bu başlatıcının sürümü
+    static final String SURUM = "1.2.3"; // bu başlatıcının sürümü
 
     static final Map<String, Object> DURUM = Collections.synchronizedMap(new HashMap<>(Map.of("asama", "bekliyor")));
     static volatile Thread is;
@@ -25,7 +25,7 @@ public class Guncelleme {
     static void yaz(String k, Object v) { DURUM.put(k, v); }
 
     static Map<String, Object> durum() {
-        synchronized (DURUM) { var m = new HashMap<String, Object>(DURUM); m.put("surum", SURUM); if (sonVeri != null) { m.put("modAdi", Game.str(sonVeri, "modAdi", "")); if (sonVeri.has("haberler")) m.put("haberler", sonVeri.get("haberler")); } return m; }
+        synchronized (DURUM) { var m = new HashMap<String, Object>(DURUM); m.put("surum", SURUM); if (sonVeri != null) { m.put("paketSurum", Game.str(sonVeri, "surum", "1.1")); m.put("modAdi", Game.str(sonVeri, "modAdi", "")); if (sonVeri.has("haberler")) m.put("haberler", sonVeri.get("haberler")); } return m; }
     }
 
     /** Arka planda kontrol et (zaten çalışıyorsa yeniden başlatmaz). */
@@ -63,7 +63,7 @@ public class Guncelleme {
     static void calis(Path root) throws Exception {
         HttpResponse<String> r;
         try {
-            r = http.send(HttpRequest.newBuilder(URI.create(DEPO + "guncelleme.json")).timeout(Duration.ofSeconds(20)).header("Cache-Control", "no-cache").build(), HttpResponse.BodyHandlers.ofString());
+            r = http.send(HttpRequest.newBuilder(URI.create(DEPO + "guncelleme.json?t=" + System.currentTimeMillis())).timeout(Duration.ofSeconds(20)).header("Cache-Control", "no-cache").build(), HttpResponse.BodyHandlers.ofString());
         } catch (Exception e) { yaz("asama", "cevrimdisi"); yaz("mesaj", "Sunucuya ulaşılamadı."); return; }
         if (r.statusCode() != 200) { yaz("asama", "cevrimdisi"); yaz("mesaj", "Güncelleme bilgisi bulunamadı."); return; }
         var g = JsonParser.parseString(r.body()).getAsJsonObject();
