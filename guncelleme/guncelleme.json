@@ -2,9 +2,9 @@
  "surum": "1.1.0",
  "modAdi": "Mods Of Orosbular v1.1.0",
  "launcher": {
-  "surum": "1.2.4",
+  "surum": "1.2.5",
   "jar": "CinarCraft.jar",
-  "jarSha": "4e5c15afb65059891de6b1bd8c7709285152b9e5eebce17c3e08158cef0aa83c"
+  "jarSha": "3ef81de32b8dc8727ae56dc9f6ef8bf940c96141de6c23096dbc3be8d5919857"
  },
  "modlar": [
   {
