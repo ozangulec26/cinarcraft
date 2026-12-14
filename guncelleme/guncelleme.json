@@ -36,6 +36,15 @@
  ],
  "haberler": [
   {
+   "t": "Mods Of Orosbular v1.1",
+   "d": "14 Aralık 2026",
+   "renk": 0,
+   "m": [
+    "Genel arayüz güncellemesi. Para kullanımı yenilendi, mağaza yenilendi, End köylüleri güncellendi, menüler güncellendi."
+   ],
+   "resim": "https://raw.githubusercontent.com/ozangulec26/cinarcraft/main/guncelleme/news-interface-1.1.png"
+  },
+  {
    "t": "Mods Of Orosbular v1.0",
    "d": "11 Aralık 2026",
    "renk": 0,
