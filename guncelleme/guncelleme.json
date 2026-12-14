@@ -22,12 +22,20 @@
    "sha256": "d3b3895864d359557bfb56a18eeae784135bae36b8b7f3c9653c90b19686b3f4",
    "sil": [
     "modsoforosbular-",
-    "CinarCraft-"
+    "CinarCraft-",
+    "CinarCraft-1.1.0.jar",
+    "CinarCraft-1.1.1.jar",
+    "CinarCraft-1.2.0.jar"
    ]
   },
   {
    "ad": "swift-dimension-fabric-1.1.0-mc26.3.jar",
    "sha256": "0154c0f6544027d0ccdcce6d50845d9c5073b2ca27ede1928346c62f623130d3",
+   "sil": []
+  },
+  {
+   "ad": "karımoh.jar",
+   "sha256": "3970c3293d44130f8bdaecab94f1f091c996220dc04475a95484a592bd068149",
    "sil": []
   }
  ],
