@@ -2,9 +2,9 @@
  "surum": "1.3.0",
  "modAdi": "ÇınarCraft 1.3.0 (MC 26.4)",
  "launcher": {
-  "surum": "1.2.6",
+  "surum": "1.2.7",
   "jar": "CinarCraft.jar",
-  "jarSha": "c4b589546274672488d3f1b8cccb170c7371a699b8995dd3603f2bc145e8fc69"
+  "jarSha": "191ee29e213b0dfbc7825b3dcbef1bb96108d987f088559a0932652c773ae28a"
  },
  "modlar": [
   {
@@ -41,12 +41,12 @@
    "t": "ÇınarCraft 1.3.0 (MC 26.4)",
    "d": "19 Aralık 2026",
    "renk": 0,
-   "resim": "https://raw.githubusercontent.com/ozangulec26/cinarcraft/main/guncelleme/news-1.3.0.jpg",
+   "resim": "https://raw.githubusercontent.com/ozangulec26/cinarcraft/main/guncelleme/news-1.3.0.jpg?v=2",
    "m": [
-    "Yeni kumar oyunları: Her 1000×1000 bölgede doğal oluşan 8 makineli Çınar Kumarhanesi ve Market parasıyla bahis.",
-    "Motorlar: Spor ve klasik scooter modelleri eklendi (kömür/odun kömürü yakıtlı, 2 koltuklu).",
-    "Bugfixler: Aether, MCA, Swift Dimension, Terralith, Lithostitched ve e4mc hataları giderildi.",
-    "26.4 güncellemesi: Tam Minecraft 26.4 uyumluluğu ve tek pakette birleştirilmiş modlar."
+    "Yeni kumar oyunları, motorlar, bugfixler ve Minecraft 26.4 güncellemesi! Hemen oyna!",
+    "Çınar Kumarhanesi: Her 1000×1000 bölgede doğal oluşan 8 makineli kumarhane ve Market parasıyla bahis.",
+    "Motorlar: Spor ve klasik scooter modelleri (kömür/odun kömürü yakıtlı, 2 koltuklu).",
+    "Bugfixler: Aether, MCA, Swift Dimension, Terralith, Lithostitched ve e4mc 26.4 uyumluluk düzeltmeleri."
    ]
   },
   {
