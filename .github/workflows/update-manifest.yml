@@ -6,6 +6,8 @@ on:
     paths:
       - 'guncelleme/*.jar'
       - '.github/workflows/update-manifest.yml'
+      - 'scripts/update_manifest.py'
+      - 'scripts/test_update_manifest.py'
   workflow_dispatch:
 
 permissions:
@@ -24,67 +26,10 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
-      - name: Fabric modlarini tara ve SHA-256 degerlerini yenile
-        shell: python
-        run: |
-          import hashlib, json, re, subprocess, zipfile
-          from pathlib import Path
-
-          root = Path('guncelleme')
-          manifest = root / 'guncelleme.json'
-          data = json.loads(manifest.read_text(encoding='utf-8'))
-          launcher = data.get('launcher', {}).get('jar')
-          groups, by_name = {}, {}
-          for path in sorted(root.glob('*.jar')):
-              if path.name == launcher:
-                  data['launcher']['jarSha'] = hashlib.sha256(path.read_bytes()).hexdigest()
-                  continue
-              with zipfile.ZipFile(path) as jar:
-                  meta = json.loads(jar.read('fabric.mod.json'))
-              mod_id, version = meta['id'], str(meta['version'])
-              stamp = subprocess.check_output(
-                  ['git', 'log', '-1', '--format=%ct', '--', str(path)], text=True).strip()
-              version_key = tuple((0, int(p)) if p.isdigit() else (1, p.lower())
-                                  for p in re.findall(r'\d+|\D+', version))
-              item = {'path': path, 'meta': meta, 'rank': (int(stamp or 0), version_key, path.name)}
-              groups.setdefault(mod_id, []).append(item)
-              by_name[path.name] = mod_id
-
-          selected = {mid: max(items, key=lambda x: x['rank']) for mid, items in groups.items()}
-          entries, done = [], set()
-
-          def entry_for(mid, old=None):
-              item = selected[mid]
-              path = item['path']
-              prefixes = list((old or {}).get('sil', []))
-              if mid == 'modsoforosbular':
-                  prefixes += ['modsoforosbular-', 'CinarCraft-']
-              prefixes += [x['path'].name for x in groups[mid] if x['path'] != path]
-              return {'ad': path.name, 'sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
-                      'sil': list(dict.fromkeys(prefixes))}
-
-          for old in data.get('modlar', []):
-              mid = by_name.get(old['ad'])
-              if mid is None:
-                  # A renamed/replaced mod may no longer have its old JAR in the repo.
-                  matches = [key for key, item in selected.items()
-                             if any(item['path'].name.startswith(p) for p in old.get('sil', []))]
-                  if len(matches) == 1:
-                      mid = matches[0]
-              if mid in selected and mid not in done:
-                  entries.append(entry_for(mid, old))
-                  done.add(mid)
-          for mid in sorted(selected.keys() - done):
-              entries.append(entry_for(mid))
-          data['modlar'] = entries
-          if 'modsoforosbular' in selected:
-              meta = selected['modsoforosbular']['meta']
-              data['surum'] = str(meta['version'])
-              data['modAdi'] = meta.get('name', 'Mods Of Orosbular ' + data['surum'])
-          manifest.write_text(json.dumps(data, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-          for entry in entries:
-              assert (root / entry['ad']).is_file(), entry['ad']
-          print('Guncelleme listesi hazir:', ', '.join(e['ad'] for e in entries))
+      - name: Otomatik guncelleme betigini dogrula
+        run: python3 scripts/test_update_manifest.py
+      - name: Birlesik paket icin guncelleme listesini yenile
+        run: python3 scripts/update_manifest.py
       - name: Degisiklikleri depoya kaydet
         shell: bash
         run: |
