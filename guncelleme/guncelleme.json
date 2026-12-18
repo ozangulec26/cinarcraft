@@ -1,6 +1,6 @@
 {
- "surum": "1.2.1",
- "modAdi": "Mods Of Orosbular v1.2.1",
+ "surum": "1.3.0",
+ "modAdi": "ÇınarCraft 1.3.0 (MC 26.4)",
  "launcher": {
   "surum": "1.2.6",
   "jar": "CinarCraft.jar",
@@ -8,40 +8,19 @@
  },
  "modlar": [
   {
-   "ad": "ATi_Structure_V1.4.7_26.3.jar",
-   "sha256": "0e6445bd5240e92298a6f4cc5ed7ececc466e84a55aec7d61278511d355e9247",
-   "sil": []
-  },
-  {
-   "ad": "fabric-api-0.161.0+26.3.jar",
-   "sha256": "86f16178a3cecc887a85a4cfe9a79d92fa7341d8f39b5951a4d6ad800ab657a6",
-   "sil": []
-  },
-  {
-   "ad": "CinarCraft-1.2.1.jar",
-   "sha256": "c13f03da740d898993f8e18f8e381e1448b98dff597ffdf3de46f524bf67b4a0",
+   "ad": "CinarCraft-1.3.0-mc26.4.jar",
+   "sha256": "5daa9575b672f549661e518d70b2ac72e02644f3d5beda3a4a066213cf925ba2",
    "sil": [
     "modsoforosbular-",
     "CinarCraft-",
-    "CinarCraft-1.1.0.jar",
-    "CinarCraft-1.1.1.jar",
-    "CinarCraft-1.2.0.jar"
+    "ATi_Structure_",
+    "fabric-api-",
+    "geckolib-",
+    "swift-dimension-",
+    "aether-",
+    "fastmove-",
+    "lootgamble-"
    ]
-  },
-  {
-   "ad": "swift-dimension-fabric-1.1.0-mc26.3.jar",
-   "sha256": "0154c0f6544027d0ccdcce6d50845d9c5073b2ca27ede1928346c62f623130d3",
-   "sil": []
-  },
-  {
-   "ad": "karımoh.jar",
-   "sha256": "7172e22d760774d13d76ee98a988a53a2577dfe4c8b089e1579e9ffecd12ad1a",
-   "sil": []
-  },
-  {
-   "ad": "geckolib-fabric-26.3-5.5.6.jar",
-   "sha256": "68e861d4dbbf0143261503a1e958833d2b9a1a4c91b4887faf28749d66fc1cf3",
-   "sil": []
   }
  ],
  "kaldir": [
@@ -58,6 +37,17 @@
   "terralith"
  ],
  "haberler": [
+  {
+   "t": "ÇınarCraft 1.3.0 (MC 26.4)",
+   "d": "19 Aralık 2026",
+   "renk": 0,
+   "m": [
+    "Minecraft 26.4 tam uyumluluk güncellemesi.",
+    "Aether 26.4 portu ve tüm derleme/mixin/komut hataları düzeltildi.",
+    "MCA, Swift Dimension, Terralith, Lithostitched ve e4mc 26.4 için uyarlandı.",
+    "Yeni Kumarhane, FastMove Enhanced, Moog's End Structures ve motor/araç güncellemeleri tek pakette birleştirildi."
+   ]
+  },
   {
    "t": "ÇınarCraft 1.2.1",
    "d": "14 Aralık 2026",
@@ -133,5 +123,5 @@
    ]
   }
  ],
- "minecraft": "~26.3"
+ "minecraft": "~26.4"
 }
