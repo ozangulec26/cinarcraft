@@ -13,7 +13,7 @@ import java.util.*;
  */
 public class Guncelleme {
     static final String DEPO = "https://raw.githubusercontent.com/ozangulec26/cinarcraft/main/guncelleme/";
-    static final String SURUM = "1.2.8"; // bu başlatıcının sürümü
+    static final String SURUM = "1.2.9"; // bu başlatıcının sürümü
 
     static final Map<String, Object> DURUM = Collections.synchronizedMap(new HashMap<>(Map.of("asama", "bekliyor")));
     static volatile Thread is;
@@ -63,7 +63,10 @@ public class Guncelleme {
     static void calis(Path root) throws Exception {
         HttpResponse<String> r;
         try {
-            r = http.send(HttpRequest.newBuilder(URI.create(DEPO + "guncelleme.json?t=" + System.currentTimeMillis())).timeout(Duration.ofSeconds(20)).header("Cache-Control", "no-cache").build(), HttpResponse.BodyHandlers.ofString());
+            r = http.send(HttpRequest.newBuilder(URI.create("https://api.github.com/repos/ozangulec26/cinarcraft/contents/guncelleme/guncelleme.json")).timeout(Duration.ofSeconds(20)).header("Accept", "application/vnd.github.raw+json").header("User-Agent", "CinarCraft-Launcher").header("Cache-Control", "no-cache").build(), HttpResponse.BodyHandlers.ofString());
+            if (r.statusCode() != 200) {
+                r = http.send(HttpRequest.newBuilder(URI.create(DEPO + "guncelleme.json?t=" + System.currentTimeMillis())).timeout(Duration.ofSeconds(20)).header("Cache-Control", "no-cache").build(), HttpResponse.BodyHandlers.ofString());
+            }
         } catch (Exception e) { yaz("asama", "cevrimdisi"); yaz("mesaj", "Sunucuya ulaşılamadı."); return; }
         if (r.statusCode() != 200) { yaz("asama", "cevrimdisi"); yaz("mesaj", "Güncelleme bilgisi bulunamadı."); return; }
         var g = JsonParser.parseString(r.body()).getAsJsonObject();
