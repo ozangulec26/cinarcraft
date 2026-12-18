@@ -41,11 +41,12 @@
    "t": "ÇınarCraft 1.3.0 (MC 26.4)",
    "d": "19 Aralık 2026",
    "renk": 0,
+   "resim": "https://raw.githubusercontent.com/ozangulec26/cinarcraft/main/guncelleme/news-1.3.0.jpg",
    "m": [
-    "Minecraft 26.4 tam uyumluluk güncellemesi.",
-    "Aether 26.4 portu ve tüm derleme/mixin/komut hataları düzeltildi.",
-    "MCA, Swift Dimension, Terralith, Lithostitched ve e4mc 26.4 için uyarlandı.",
-    "Yeni Kumarhane, FastMove Enhanced, Moog's End Structures ve motor/araç güncellemeleri tek pakette birleştirildi."
+    "Yeni kumar oyunları: Her 1000×1000 bölgede doğal oluşan 8 makineli Çınar Kumarhanesi ve Market parasıyla bahis.",
+    "Motorlar: Spor ve klasik scooter modelleri eklendi (kömür/odun kömürü yakıtlı, 2 koltuklu).",
+    "Bugfixler: Aether, MCA, Swift Dimension, Terralith, Lithostitched ve e4mc hataları giderildi.",
+    "26.4 güncellemesi: Tam Minecraft 26.4 uyumluluğu ve tek pakette birleştirilmiş modlar."
    ]
   },
   {
@@ -123,5 +124,23 @@
    ]
   }
  ],
- "minecraft": "~26.4"
+ "minecraft": "~26.4",
+ "surumler": [
+  {
+   "surum": "1.3.0",
+   "ad": "ÇınarCraft 1.3.0 (MC 26.4)",
+   "minecraft": "~26.4",
+   "jar": "CinarCraft-1.3.0-mc26.4.jar",
+   "sha256": "5daa9575b672f549661e518d70b2ac72e02644f3d5beda3a4a066213cf925ba2",
+   "tarih": "19 Aralık 2026"
+  },
+  {
+   "surum": "1.2.1",
+   "ad": "ÇınarCraft 1.2.1 (MC 26.3)",
+   "minecraft": "~26.3",
+   "jar": "CinarCraft-1.2.1.jar",
+   "sha256": "c13f03da740d898993f8e18f8e381e1448b98dff597ffdf3de46f524bf67b4a0",
+   "tarih": "14 Aralık 2026"
+  }
+ ]
 }
