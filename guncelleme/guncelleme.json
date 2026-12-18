@@ -45,7 +45,17 @@
   }
  ],
  "kaldir": [
-  "cinar_music"
+  "apollib",
+  "cinar_music",
+  "de_marhali_json5-java",
+  "e4mc",
+  "folk_sisby_kaleido-config",
+  "lithostitched",
+  "mca",
+  "mixinextras",
+  "moogs_structures",
+  "mvs",
+  "terralith"
  ],
  "haberler": [
   {
@@ -122,5 +132,6 @@
     "Ay'a yolculuk ve Ay boyutunu keşfetme."
    ]
   }
- ]
+ ],
+ "minecraft": "~26.3"
 }
