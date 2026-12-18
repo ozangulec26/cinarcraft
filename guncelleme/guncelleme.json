@@ -9,7 +9,7 @@
  "modlar": [
   {
    "ad": "CinarCraft-1.3.0-mc26.4.jar",
-   "sha256": "a4a1528ece007c92e5048da42d4194395607d597b506477fd929bedafe225198",
+   "sha256": "ee61c7e1fd92de41921e9f64e7b0d1c6a6414cc8d3c35b61057478b26ea45ff7",
    "sil": [
     "modsoforosbular-",
     "CinarCraft-",
@@ -21,6 +21,11 @@
     "fastmove-",
     "lootgamble-"
    ]
+  },
+  {
+   "ad": "karımoh.jar",
+   "sha256": "7c8f737f0f10e6b7aa9dece158ad63e37158c169b10a9b7baf4cea4261a7d632",
+   "sil": []
   }
  ],
  "kaldir": [
@@ -131,7 +136,7 @@
    "ad": "ÇınarCraft 1.3.0 (MC 26.4)",
    "minecraft": "~26.4",
    "jar": "CinarCraft-1.3.0-mc26.4.jar",
-   "sha256": "a4a1528ece007c92e5048da42d4194395607d597b506477fd929bedafe225198",
+   "sha256": "ee61c7e1fd92de41921e9f64e7b0d1c6a6414cc8d3c35b61057478b26ea45ff7",
    "tarih": "19 Aralık 2026"
   },
   {
