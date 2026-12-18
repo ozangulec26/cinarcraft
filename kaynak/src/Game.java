@@ -62,6 +62,20 @@ class Game {
 
    static Path required(Path var0) throws IOException {
       if (!Files.isRegularFile(var0)) {
+         try {
+            String s = var0.toString();
+            for (String mark : new String[]{"/libraries/", "/assets/", "/versions/", "\\libraries\\", "\\assets\\", "\\versions\\"}) {
+               int idx = s.indexOf(mark);
+               if (idx >= 0) {
+                  Path cf = Path.of(System.getProperty("user.home"), "Documents", "curseforge", "minecraft", "Install", s.substring(idx + 1).replace('\\', '/'));
+                  if (Files.isRegularFile(cf)) {
+                     Files.createDirectories(var0.getParent());
+                     Files.copy(cf, var0, StandardCopyOption.REPLACE_EXISTING);
+                     return var0;
+                  }
+               }
+            }
+         } catch (Exception ignored) {}
          throw new IOException("Eksik oyun dosyası: " + var0);
       } else {
          return var0;

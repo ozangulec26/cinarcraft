@@ -13,7 +13,7 @@ import java.util.*;
  */
 public class Guncelleme {
     static final String DEPO = "https://raw.githubusercontent.com/ozangulec26/cinarcraft/main/guncelleme/";
-    static final String SURUM = "1.2.7"; // bu başlatıcının sürümü
+    static final String SURUM = "1.2.8"; // bu başlatıcının sürümü
 
     static final Map<String, Object> DURUM = Collections.synchronizedMap(new HashMap<>(Map.of("asama", "bekliyor")));
     static volatile Thread is;
@@ -45,7 +45,7 @@ public class Guncelleme {
     }
 
     static void indir(String ad, Path hedef, String beklenen) throws Exception {
-        var r = http.send(HttpRequest.newBuilder(URI.create(DEPO + ad.replace("+", "%2B").replace(" ", "%20"))).timeout(Duration.ofMinutes(10)).build(), HttpResponse.BodyHandlers.ofInputStream());
+        var r = http.send(HttpRequest.newBuilder(URI.create(DEPO + ad.replace("+", "%2B").replace(" ", "%20") + "?t=" + System.currentTimeMillis())).timeout(Duration.ofMinutes(10)).header("Cache-Control", "no-cache").build(), HttpResponse.BodyHandlers.ofInputStream());
         if (r.statusCode() != 200) throw new IOException(ad + ": HTTP " + r.statusCode());
         long toplam = r.headers().firstValueAsLong("content-length").orElse(-1);
         Path tmp = hedef.resolveSibling(hedef.getFileName() + ".indiriliyor");

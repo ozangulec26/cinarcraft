@@ -2,9 +2,9 @@
  "surum": "1.3.0+mc26.4",
  "modAdi": "ÇınarCraft 1.3.0 (MC 26.4)",
  "launcher": {
-  "surum": "1.2.7",
+  "surum": "1.2.8",
   "jar": "CinarCraft.jar",
-  "jarSha": "d053f3f014e9ca62f3fae0b12d537e78e27b4e40130885bd97ad50488a553aa0"
+  "jarSha": "5787c90fc7be758b7ce21c9fde1e9ec79c53f59bb004242a676bb239f04101c6"
  },
  "modlar": [
   {
