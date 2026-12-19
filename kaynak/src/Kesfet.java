@@ -74,7 +74,7 @@ public class Kesfet {
    static final List<String> GUVENLI = List.of(
       "forgecdn.net", "curseforge.com", "mojang.com", "minecraft.net", "fabricmc.net", "neoforged.net", "minecraftforge.net", "quiltmc.org"
    );
-   static final String CINAR_MC = "26.3";
+   static final String CINAR_MC = "26.4";
    static final String CINAR_FABRIC = "0.20.1";
 
    public static Object api(String var0, JsonObject var1) throws Exception {
@@ -1376,14 +1376,14 @@ public class Kesfet {
    }
 
    static Object hazirla() throws IOException {
-      String var0 = "fabric-loader-0.20.1-26.3";
+      String var0 = "fabric-loader-0.20.1-26.4";
       boolean var1 = Files.exists(root().resolve("versions").resolve(var0).resolve(var0 + ".json"))
-         && Files.exists(root().resolve("versions").resolve("26.3").resolve("26.3.jar"));
+         && Files.exists(root().resolve("versions").resolve("26.4").resolve("26.4.jar"));
       return var1 && !CinarCraft.setting("modlu", "").isEmpty() ? tamam("") : baslat("ÇınarCraft ilk kez kuruluyor", () -> {
-         String var0x = surumKur("26.3", "fabric", "0.20.1");
+         String var0x = surumKur("26.4", "fabric", "0.20.1");
          CinarCraft.save("modlu", var0x);
          if (CinarCraft.setting("modsuz", "").isEmpty()) {
-            CinarCraft.save("modsuz", "26.3");
+            CinarCraft.save("modsuz", "26.4");
          }
 
          return "ÇınarCraft hazır! Oyna'ya basabilirsin.";
