@@ -9,7 +9,7 @@
  "modlar": [
   {
    "ad": "CinarCraft-1.3.0-mc26.4.jar",
-   "sha256": "fc68f5fa88e85e99ba318fba02a402c8eea1e165db57dcc595cb075a10c7627f",
+   "sha256": "1d0c1ec169e97530190b1bdb956696cbc065ff66809871714ce65dc866cad40e",
    "sil": [
     "modsoforosbular-",
     "CinarCraft-",
@@ -25,11 +25,6 @@
     "CinarCraft-1.2.0.jar",
     "CinarCraft-1.2.1.jar"
    ]
-  },
-  {
-   "ad": "karımoh.jar",
-   "sha256": "7c8f737f0f10e6b7aa9dece158ad63e37158c169b10a9b7baf4cea4261a7d632",
-   "sil": []
   }
  ],
  "kaldir": [
@@ -96,7 +91,8 @@
   "mr_ati_structuresfabricforge",
   "mvs",
   "swift",
-  "terralith"
+  "terralith",
+  "sexmod"
  ],
  "haberler": [
   {
@@ -193,7 +189,7 @@
    "ad": "ÇınarCraft 1.3.0 (MC 26.4)",
    "minecraft": "~26.4",
    "jar": "CinarCraft-1.3.0-mc26.4.jar",
-   "sha256": "fc68f5fa88e85e99ba318fba02a402c8eea1e165db57dcc595cb075a10c7627f",
+   "sha256": "1d0c1ec169e97530190b1bdb956696cbc065ff66809871714ce65dc866cad40e",
    "tarih": "19 Aralık 2026"
   },
   {
