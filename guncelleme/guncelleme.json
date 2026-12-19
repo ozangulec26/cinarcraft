@@ -25,6 +25,11 @@
     "CinarCraft-1.2.0.jar",
     "CinarCraft-1.2.1.jar"
    ]
+  },
+  {
+   "ad": "swift-dimension-fabric-1.1.0-mc26.3.jar",
+   "sha256": "0154c0f6544027d0ccdcce6d50845d9c5073b2ca27ede1928346c62f623130d3",
+   "sil": []
   }
  ],
  "kaldir": [
@@ -90,9 +95,9 @@
   "moogs_structures",
   "mr_ati_structuresfabricforge",
   "mvs",
+  "sexmod",
   "swift",
-  "terralith",
-  "sexmod"
+  "terralith"
  ],
  "haberler": [
   {
