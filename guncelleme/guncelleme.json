@@ -54,9 +54,10 @@
       "renk": 0,
       "resim": "https://raw.githubusercontent.com/ozangulec26/cinarcraft/main/kaynak/ui/hero-1.1.png",
       "m": [
-        "Terralith ve PlayerEmotes kaldırıldı. Manhunt'ta \"CınarCraft Dünyası\" artık FreshGenerator arazisiyle açılır: karlı dağlar, nehirler, şelaleler ve derin mağaralar. \"Normal Minecraft Dünyası\" vanilla kalır.",
+        "Terralith geri geldi: \"CınarCraft Dünyası\" Terralith arazisiyle, \"Normal Minecraft Dünyası\" vanilla. PlayerEmotes kaldırıldı.",
         "Yeni modlar: MeteorMeteors, Ultimate Vanilla Furniture, Better Combat View, Petlings, Kirri's Casino, AppleMod (26.3'e uyarlandı), Danse ve Krylix. Emote menüsü: B tuşu.",
-        "Yeni araçlar: OLA Scooter (8 demir + elmas bloğu, 7 blok/sn) ve beyaz-siyah Honda PCX (8 altın + elmas, 10 blok/sn). Ford Fiesta artık 15 blok/sn. Hepsi kömürle çalışır: araçtayken E ile kömür deposunu aç."
+        "Yeni araçlar: OLA Scooter (8 demir + elmas bloğu, 7 blok/sn) ve beyaz-siyah Honda PCX (8 altın + elmas, 10 blok/sn). Ford Fiesta artık 15 blok/sn. Hepsi kömürle çalışır: araçtayken E ile kömür deposunu aç.",
+        "Her yeni dünyada spawn noktasında kiraz binası; her ~1000 blokta bir kumarhane (slot, rulet, poker, blackjack, baccarat, çarklar)."
       ]
     },
     {
