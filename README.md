@@ -4,7 +4,7 @@ Launcher’da **1.3** (Fabric / Minecraft 26.3) ve **1.2** (1.2.1 / Minecraft 26
 
 [Güncel Mac yükleyicisi](indir/CinarCraft-Guncel-Mac.dmg) · [Güncel Windows yükleyicisi](indir/CinarCraft-Guncel-Windows.exe) · [Launcher JAR](guncelleme/CinarCraft.jar) · [1.3 mod JAR](guncelleme/paketler/1.3/CinarCraft-1.3.jar)
 
-Haberler ve Yama Notları bölümleri 1.0, 1.1, 1.2 ve 1.3 notlarını içerir; notlar çevrimdışında da launcher içinde bulunur.
+Haberler ve Yama Notları bölümleri 1.0, 1.1, 1.2 ve 1.3 ve 1.3.3 notlarını içerir; notlar çevrimdışında da launcher içinde bulunur.
 
 1.3: PlayerEmotes kaldırıldı. "CınarCraft Dünyası" Terralith, "Normal Minecraft Dünyası" vanilla arazisiyle açılır. Yeni dünyalarda spawn binası, her ~1000 blokta kumarhane. Yeni modlar: MeteorMeteors, Ultimate Vanilla Furniture, Better Combat View, Petlings, Kirri's Casino, AppleMod (26.3'e uyarlandı), Danse (Polymer) ve Krylix (Cloth Config). Fabric API 0.170.0 paketin içindedir. Yeni araçlar: OLA Scooter ve Honda PCX; Ford Fiesta dahil tüm araçlar kömürle çalışır (araçtayken E). Emote: B tuşu.
 
