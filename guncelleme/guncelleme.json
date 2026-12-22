@@ -21,6 +21,18 @@
   ],
   "haberler": [
     {
+      "t": "1.3.4 – Uzay Hikayeleri Bölüm 1",
+      "d": "22 Aralık 2026",
+      "renk": 0,
+      "resim": "https://raw.githubusercontent.com/ozangulec26/cinarcraft/main/kaynak/ui/news-1.3.4.png",
+      "m": [
+        "Güney ufkunda iki gezegen belirdi. Çarpışmalarına beş Minecraft günü kaldı. Yanan bloklar yağmaya başlamadan sığınağını hazırla!",
+        "Gezegenleri gece gündüz izleyebilirsin. Yaklaştıkça birinin okyanusları, diğerinin lavlarla kaplı yüzeyi belirginleşecek.",
+        "Komut yetkin varsa /gezegen demo ile olayı hasarsız izle. /gezegen baslat geri sayımı başlatır. Patlamalar ve yangınlar dünyana zarar verebilir.",
+        "/gezegen durum ile kalan süreyi öğren. /gezegen durdur olayı keser, oluşan hasarı geri almaz."
+      ]
+    },
+    {
       "t": "ÇınarCraft 1.3.3",
       "d": "20 Aralık 2026",
       "renk": 0,
