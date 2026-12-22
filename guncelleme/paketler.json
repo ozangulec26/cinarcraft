@@ -9,6 +9,11 @@
           "ad": "CinarCraft-1.3.jar",
           "dosya": "paketler/1.3/CinarCraft-1.3.jar",
           "sha256": "e9c23faef580f858edda16173fda9b0034ca13a3f948d9f9c4792476ff1f1a0d"
+        },
+        {
+          "ad": "OrbitFall-1.0.0-Fabric-26.3.jar",
+          "dosya": "paketler/1.3/OrbitFall-1.0.0-Fabric-26.3.jar",
+          "sha256": "c67d029293795d23f4dc9cff70293038b3b95883a3ee42bae1e876f72bcd8bb0"
         }
       ]
     },
