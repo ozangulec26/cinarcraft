@@ -23,6 +23,20 @@ public class CinarCraft {
     static int ram(){return Integer.parseInt(setting("ram","4"));}
     static String choice(String mode,List<String> ids){String pref=setting(mode,"");return ids.contains(pref)?pref:ids.isEmpty()?"":ids.get(0);}
     static void send(HttpExchange x,int code,String type,byte[] b)throws IOException{x.getResponseHeaders().set("Content-Type",type);x.sendResponseHeaders(code,b.length);try(var out=x.getResponseBody()){out.write(b);}}
+    // Video parça parça istenir; WebKit bunsuz oynatmaz.
+    static void sendRange(HttpExchange x,String type,byte[] b)throws IOException{
+        x.getResponseHeaders().set("Accept-Ranges","bytes");
+        var m=java.util.regex.Pattern.compile("bytes=(\\d*)-(\\d*)").matcher(Objects.toString(x.getRequestHeaders().getFirst("Range"),""));
+        if(!m.matches()||(m.group(1).isEmpty()&&m.group(2).isEmpty())){send(x,200,type,b);return;}
+        long from,to=b.length-1L;
+        try{if(m.group(1).isEmpty())from=Math.max(0,b.length-Long.parseLong(m.group(2)));
+            else{from=Long.parseLong(m.group(1));if(!m.group(2).isEmpty())to=Math.min(to,Long.parseLong(m.group(2)));}
+        }catch(NumberFormatException e){send(x,200,type,b);return;}
+        if(from>to){x.getResponseHeaders().set("Content-Range","bytes */"+b.length);x.sendResponseHeaders(416,-1);return;}
+        to=Math.min(to,from+(1<<20)-1); // sunucu tek kollu: oynatıcı okurken arayüz istekleri beklemesin
+        x.getResponseHeaders().set("Content-Range","bytes "+from+"-"+to+"/"+b.length);
+        send(x,206,type,Arrays.copyOfRange(b,(int)from,(int)to+1));
+    }
     static Map<String,Object> ok(String msg){return Map.of("ok",true,"mesaj",msg);}
     static synchronized Object api(String action,JsonObject body)throws Exception{
         if(action.startsWith("gorunus")) return Appearance.handle(PackProfiles.dir(root,PackProfiles.selected()), action, body);
@@ -80,7 +94,7 @@ public class CinarCraft {
             }
             if(path.isEmpty())path="index.html";if(!path.matches("[a-zA-Z0-9_.-]+")){send(x,404,"text/plain",new byte[0]);return;}
             try(var in=CinarCraft.class.getResourceAsStream("/ui/"+path)){if(in==null){send(x,404,"text/plain",new byte[0]);return;}
-                String mime=path.endsWith(".html")?"text/html; charset=utf-8":path.endsWith(".jpg")?"image/jpeg":path.endsWith(".woff2")?"font/woff2":path.endsWith(".woff")?"font/woff":path.endsWith(".gif")?"image/gif":"image/png";send(x,200,mime,in.readAllBytes());}
+                String mime=path.endsWith(".html")?"text/html; charset=utf-8":path.endsWith(".jpg")?"image/jpeg":path.endsWith(".woff2")?"font/woff2":path.endsWith(".woff")?"font/woff":path.endsWith(".gif")?"image/gif":path.endsWith(".mp4")?"video/mp4":"image/png";if(path.endsWith(".mp4"))sendRange(x,mime,in.readAllBytes());else send(x,200,mime,in.readAllBytes());}
         }finally{x.close();}});
         server.start();Guncelleme.denetle(root);String url="http://127.0.0.1:"+server.getAddress().getPort()+prefix;
         try{
