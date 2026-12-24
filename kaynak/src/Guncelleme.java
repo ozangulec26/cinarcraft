@@ -13,7 +13,7 @@ import java.util.*;
  */
 public class Guncelleme {
     static final String DEPO = System.getProperty("cinarcraft.updateBase", "https://raw.githubusercontent.com/ozangulec26/cinarcraft/main/guncelleme/");
-    static final String SURUM = "1.3.5"; // bu başlatıcının sürümü
+    static final String SURUM = "1.4.0"; // bu başlatıcının sürümü
 
     static final Map<String, Object> DURUM = Collections.synchronizedMap(new HashMap<>(Map.of("asama", "bekliyor")));
     static volatile Thread is;
@@ -93,7 +93,7 @@ public class Guncelleme {
             var p=catalog.getAsJsonObject("paketler").getAsJsonObject(selected);
             PackProfiles.install(root,selected,p);
         }while(!selected.equals(PackProfiles.selected()));
-        yaz("asama","bitti");yaz("mesaj","ÇınarCraft "+selected+" hazır.");
+        yaz("asama","bitti");yaz("mesaj",PackProfiles.ad(selected)+" hazır.");
     }
 
     static boolean buyuk(String a, String b) {

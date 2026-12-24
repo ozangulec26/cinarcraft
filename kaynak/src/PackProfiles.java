@@ -3,9 +3,11 @@ import java.io.*;import java.nio.file.*;import java.util.*;
 
 /** Versioned packs share the game cache, but never their mods, saves or settings. */
 final class PackProfiles {
- static final List<String> IDS=List.of("1.3","1.2");
- static String selected(){String id=CinarCraft.setting("paket","1.3");return IDS.contains(id)?id:"1.3";}
- static Path dir(Path root,String id){if(!IDS.contains(id))throw new IllegalArgumentException("Geçersiz paket.");return root.resolve("cinarcraft-instances").resolve(id);}
+ static final List<String> IDS=List.of("manhunt","rpg");
+ /** Eski 1.3 kullanıcıları RPG sürümünde devam eder; dünyaları 1.3 klasöründe kalır. */
+ static String selected(){String id=CinarCraft.setting("paket","rpg");return IDS.contains(id)?id:"rpg";}
+ static String ad(String id){return id.equals("manhunt")?"ÇınarCraft - Manhunt":id.equals("rpg")?"ÇınarCraft - RPG":id;}
+ static Path dir(Path root,String id){if(!IDS.contains(id))throw new IllegalArgumentException("Geçersiz paket.");return root.resolve("cinarcraft-instances").resolve(id.equals("rpg")?"1.3":id);}
  static Path receipt(Path root,String id){return dir(root,id).resolve(".cinarcraft-managed.json");}
  static boolean ready(Path root,String id){
   try{JsonObject saved=Game.read(receipt(root,id));for(JsonElement e:saved.getAsJsonObject("manifest").getAsJsonArray("modlar")){
@@ -29,7 +31,7 @@ final class PackProfiles {
  }
  static void install(Path root,String id,JsonObject p)throws Exception{
   String mc=Game.str(p,"minecraft","");if(!Set.of("26.3","26.4","26.4.1").contains(mc))throw new IOException("Desteklenmeyen oyun sürümü.");
-  Guncelleme.yaz("asama","indiriliyor");Guncelleme.yaz("dosya","ÇınarCraft "+id+" — Minecraft "+mc);
+  Guncelleme.yaz("asama","indiriliyor");Guncelleme.yaz("dosya",ad(id)+" — Minecraft "+mc);
   synchronized(Kesfet.class){Kesfet.surumKur(mc,"fabric",Game.str(p,"fabric","0.20.1"));Kesfet.adim="";}
   Path instance=dir(root,id),mods=instance.resolve("mods");Files.createDirectories(mods);
   Path stage=Files.createTempDirectory(instance,".update-");Set<String> keep=new HashSet<>();

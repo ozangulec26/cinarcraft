@@ -71,7 +71,7 @@ public class CinarCraft {
         if(!action.equals("oyna"))throw new IOException("Bilinmeyen işlem.");
         if(running!=null&&running.isAlive())throw new IOException("Oyun zaten çalışıyor.");
         Path instance=mode.equals("modlu")?PackProfiles.dir(root,id):root;
-        if(mode.equals("modlu")&&!PackProfiles.ready(root,id)){Guncelleme.denetle(root);return ok("ÇınarCraft "+id+" indiriliyor. Kurulum bitince OYNA’ya bas.");}
+        if(mode.equals("modlu")&&!PackProfiles.ready(root,id)){Guncelleme.denetle(root);return ok(PackProfiles.ad(id)+" indiriliyor. Kurulum bitince OYNA’ya bas.");}
         if(mode.equals("modlu")&&Guncelleme.is!=null&&Guncelleme.is.isAlive())return ok("Güncelleme tamamlanıyor, lütfen bekle.");
         Path logDir=instance.resolve("logs");Files.createDirectories(logDir);Path log=logDir.resolve("cinarcraft-oyun.log");
         Path temp=Files.createTempDirectory("cinar-natives-");try{
@@ -79,7 +79,7 @@ public class CinarCraft {
             var pb=new Game(root,instance).prepare(runtime,setting("name",""),ram(),temp); running=pb.redirectErrorStream(true).redirectOutput(log.toFile()).start();
             running.onExit().thenRun(()->cleanup(temp));
             if(running.waitFor(800,java.util.concurrent.TimeUnit.MILLISECONDS)&&running.exitValue()!=0)throw new IOException("Oyun açılamadı. Günlük: "+log);
-            return ok(id+" başlatıldı.");
+            return ok(PackProfiles.ad(id)+" başlatıldı.");
         }catch(Exception e){cleanup(temp);throw e;}
     }
     static void cleanup(Path dir){try(var paths=Files.walk(dir)){for(var p:paths.sorted(Comparator.reverseOrder()).toList())Files.deleteIfExists(p);}catch(IOException ignored){}}
