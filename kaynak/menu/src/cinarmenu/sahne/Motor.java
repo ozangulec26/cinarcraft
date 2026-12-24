@@ -21,15 +21,17 @@ final class Motor {
  private static final ColorTargetState HDR=new ColorTargetState(Optional.empty(),GpuFormat.RGBA16_FLOAT,15),LDR=new ColorTargetState(Optional.empty(),GpuFormat.RGBA8_UNORM,15);
  private static RenderPipeline.Builder k(String ad){return RenderPipeline.builder().withLocation(Identifier.parse("cinarmenu:pipeline/"+ad)).withCull(false).withPrimitiveTopology(PrimitiveTopology.TRIANGLES);}
  private static RenderPipeline tam(String ad,String f,BindGroupLayout g,ColorTargetState c,String def){var b=k(ad).withVertexShader(Identifier.parse("cinarmenu:core/tam")).withFragmentShader(Identifier.parse("cinarmenu:core/"+f)).withBindGroupLayout(g).withColorTargetState(c);if(def!=null)b.withShaderDefine(def);return b.build();}
+ private static RenderPipeline kar(String ad,String def,BlendFunction b){return k(ad).withVertexShader(Identifier.parse("cinarmenu:core/sahne")).withFragmentShader(Identifier.parse("cinarmenu:core/sahne")).withShaderDefine(def).withBindGroupLayout(IKISI).withVertexBinding(0,KOSE).withColorTargetState(new ColorTargetState(Optional.of(b),GpuFormat.RGBA16_FLOAT,7)).withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL,false)).build();}
  private static final RenderPipeline GOK=k("gok").withVertexShader(Identifier.parse("cinarmenu:core/tam")).withFragmentShader(Identifier.parse("cinarmenu:core/gok")).withBindGroupLayout(VERI).withColorTargetState(HDR).withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL,false)).build(),ESIK=tam("esik","kucult",DOKU,HDR,"ESIK"),KUCULT=tam("kucult","kucult",DOKU,HDR,null),SON=tam("son","birlestir",HEPSI,LDR,null),FXAA=tam("fxaa","fxaa",DOKU,LDR,null),
   SAHNE=k("sahne").withVertexShader(Identifier.parse("cinarmenu:core/sahne")).withFragmentShader(Identifier.parse("cinarmenu:core/sahne")).withBindGroupLayout(IKISI).withVertexBinding(0,KOSE).withColorTargetState(HDR).withDepthStencilState(DepthStencilState.DEFAULT).build(),
+  SAYDAM=kar("saydam","SAYDAM",BlendFunction.TRANSLUCENT),GOLGE=kar("golge","GOLGE",BlendFunction.TRANSLUCENT),
   EKLE=k("ekle").withVertexShader(Identifier.parse("cinarmenu:core/sahne")).withFragmentShader(Identifier.parse("cinarmenu:core/sahne")).withShaderDefine("EKLE").withBindGroupLayout(IKISI).withVertexBinding(0,KOSE).withColorTargetState(new ColorTargetState(Optional.of(BlendFunction.ADDITIVE),GpuFormat.RGBA16_FLOAT,7)).withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL,false)).build();
  static final class Hedef{GpuTexture t;GpuTextureView v;final int w,h;Hedef(String ad,GpuFormat f,int w,int h){this.w=w;this.h=h;var d=RenderSystem.getDevice();t=d.createTexture(ad,KULLAN,f,w,h,1,1);v=d.createTextureView(t);}void kapat(){v.close();t.close();}}
  private Hedef hdr,derin,ldr,son;private Hedef[] b=new Hedef[4];
  private GpuBuffer dortgen;private int dortgenSay;
  private GpuSampler dokuOrnek,yakin,dogru;
  private GpuTexture beyazT;GpuTextureView beyaz;
- record Parca(Orgu o,GpuTextureView doku,boolean ekle){}
+ record Parca(Orgu o,GpuTextureView doku,int tur){ /** 0 opak, 1 yarı saydam, 2 gölge, 3 ekleme */ Parca(Orgu o,GpuTextureView d,boolean e){this(o,d,e?3:0);}}
  final List<Parca> parca=new ArrayList<>();
  final float[] sis={0,0,0,0};float zaman,titreme=1,kopma,warp,karart,poz=1,gokT,gokT2,gokG;
  private void hazirla(int w,int h){
@@ -60,7 +62,8 @@ final class Motor {
    var sp=RenderSystem.getCompiledPipeline(SAHNE);
    for(Sahne s:sahneler)if(s!=null){r.setPipeline(sp);r.setUniform("SahneVeri",veri);r.setUniform("Doku",s.atlas.gor,dokuOrnek);r.setVertexBuffer(0,s.kose.slice());r.setIndexBuffer(s.indis,IndexType.INT);r.drawIndexed(s.indisSay,1,0,0,0);
     if(kopma>0&&s.gizliSay>0){r.setVertexBuffer(0,s.gizliKose.slice());r.setIndexBuffer(s.gizliIndis,IndexType.INT);r.drawIndexed(s.gizliSay,1,0,0,0);}}
-   for(int tur=0;tur<2;tur++){if(tur==1){r.setPipeline(RenderSystem.getCompiledPipeline(GOK));r.setUniform("SahneVeri",veri);r.draw(3,1,0,0);}for(int i=0;i<parca.size();i++){var p=parca.get(i);if(yuk.get(i)==null||p.ekle!=(tur==1))continue;r.setPipeline(tur==1?RenderSystem.getCompiledPipeline(EKLE):sp);r.setUniform("SahneVeri",veri);r.setUniform("Doku",p.doku==null?beyaz:p.doku,yakin);r.setVertexBuffer(0,yuk.get(i));r.setIndexBuffer(dg,IndexType.INT);r.drawIndexed(p.o.n/4*6,1,0,0,0);}}
+   for(int tur:new int[]{0,2,1,3}){if(tur==2){r.setPipeline(RenderSystem.getCompiledPipeline(GOK));r.setUniform("SahneVeri",veri);r.draw(3,1,0,0);}
+    for(int i=0;i<parca.size();i++){var p=parca.get(i);if(yuk.get(i)==null||p.tur!=tur)continue;r.setPipeline(tur==0?sp:RenderSystem.getCompiledPipeline(tur==1?SAYDAM:tur==2?GOLGE:EKLE));r.setUniform("SahneVeri",veri);r.setUniform("Doku",p.doku==null?beyaz:p.doku,yakin);r.setVertexBuffer(0,yuk.get(i));r.setIndexBuffer(dg,IndexType.INT);r.drawIndexed(p.o.n/4*6,1,0,0,0);}}
   }
   for(int i=0;i<4;i++)gecis(ce,b[i],i==0?ESIK:KUCULT,null,i==0?hdr.v:b[i-1].v,dogru);
   try(RenderPass r=ce.createRenderPass(()->"cinar son",ldr.v,Optional.empty())){r.setPipeline(RenderSystem.getCompiledPipeline(SON));r.setUniform("SahneVeri",veri);r.setUniform("Doku",hdr.v,dogru);for(int i=0;i<4;i++)r.setUniform("B"+(i+1),b[i].v,dogru);r.draw(3,1,0,0);}

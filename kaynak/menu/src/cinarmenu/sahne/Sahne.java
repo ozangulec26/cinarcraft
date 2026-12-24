@@ -9,7 +9,7 @@ public final class Sahne {
  public final String ad;public final JsonObject bilgi;
  final Atlas atlas;GpuBuffer kose,indis,gizliKose,gizliIndis;int indisSay,gizliSay;
  private final float[] slo=new float[3];private final int[] sn=new int[3];private final float sad;private final float[] sonda;
- long zaman;
+ long zaman;final Yuru yuru;
  static final Path DEV=System.getProperty("cinar.dev")==null?null:Path.of(System.getProperty("cinar.dev"));
  static Sahne yukle(String ad){try{return new Sahne(ad);}catch(IOException e){throw new UncheckedIOException(e);}}
  private Sahne(String ad)throws IOException{
@@ -41,7 +41,7 @@ public final class Sahne {
    for(int v=0;v<nv;v++)for(int u=0;u<nu;u++){int a=vs[q]+v*(nu+1)+u;I[q].put(a).put(a+1).put(a+nu+2).put(a).put(a+nu+2).put(a+nu+1);}
    vs[q]+=nk;
   }
-  for(int i=0;i<3;i++)slo[i]=b.getFloat();for(int i=0;i<3;i++)sn[i]=b.getInt();sad=b.getFloat();sonda=new float[sn[0]*sn[1]*sn[2]*36];for(int i=0;i<sonda.length;i++)sonda[i]=Float.float16ToFloat(b.getShort());
+  for(int i=0;i<3;i++)slo[i]=b.getFloat();for(int i=0;i<3;i++)sn[i]=b.getInt();sad=b.getFloat();sonda=new float[sn[0]*sn[1]*sn[2]*36];for(int i=0;i<sonda.length;i++)sonda[i]=Float.float16ToFloat(b.getShort());yuru=new Yuru(b);
   var dev=RenderSystem.getDevice();
   K[0].flip();K[1].flip();indisSay=I[0].position();gizliSay=I[1].position();I[0].flip();I[1].flip();
   kose=dev.createBuffer(()->"cinar kose",GpuBuffer.USAGE_VERTEX|GpuBuffer.USAGE_COPY_DST,K[0]);indis=dev.createBuffer(()->"cinar indis",GpuBuffer.USAGE_INDEX|GpuBuffer.USAGE_COPY_DST,MemoryUtil.memByteBuffer(I[0]));
