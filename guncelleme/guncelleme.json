@@ -1,10 +1,10 @@
 {
-  "surum": "1.4.3",
+  "surum": "1.4.4",
   "modAdi": "ÇınarCraft",
   "launcher": {
-    "surum": "1.4.3",
+    "surum": "1.4.4",
     "jar": "CinarCraft.jar",
-    "jarSha": "232264018fe355d667779c256701ee7fa946283795997432c2e99e21fd35dad2"
+    "jarSha": "61ba353d1c9c1adaf88b898c2090a0c9f968ecd9c5e9fdbd63f70455efb37f43"
   },
   "modlar": [],
   "kaldir": [
