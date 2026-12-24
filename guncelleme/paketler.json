@@ -8,12 +8,7 @@
         {
           "ad": "CinarCraft-1.3.jar",
           "dosya": "paketler/1.3/CinarCraft-1.3.jar",
-          "sha256": "5d06fd58ec08cabd83c3391a95f5141d08647dcf04c7aa509f0ed9fb399f002c"
-        },
-        {
-          "ad": "OrbitFall-1.6.7-Fabric-26.3.jar",
-          "dosya": "paketler/1.3/OrbitFall-1.6.7-Fabric-26.3.jar",
-          "sha256": "b23b650dfd9fe4c367bce5878fa1eaa2ad04f64b33e3ce626d52a29b45ca02e5"
+          "sha256": "4ead0038c59289e66da9bdf497ada9961f21bbba86f3fb7aeb1d54a6edceaee7"
         }
       ]
     },
@@ -23,34 +18,9 @@
       "fabric": "0.20.1",
       "modlar": [
         {
-          "ad": "ATi_Structure_V1.4.7_26.3.jar",
-          "dosya": "ATi_Structure_V1.4.7_26.3.jar",
-          "sha256": "0e6445bd5240e92298a6f4cc5ed7ececc466e84a55aec7d61278511d355e9247"
-        },
-        {
-          "ad": "fabric-api-0.161.0+26.3.jar",
-          "dosya": "fabric-api-0.161.0+26.3.jar",
-          "sha256": "86f16178a3cecc887a85a4cfe9a79d92fa7341d8f39b5951a4d6ad800ab657a6"
-        },
-        {
           "ad": "CinarCraft-1.2.1.jar",
-          "dosya": "CinarCraft-1.2.1.jar",
-          "sha256": "c13f03da740d898993f8e18f8e381e1448b98dff597ffdf3de46f524bf67b4a0"
-        },
-        {
-          "ad": "swift-dimension-fabric-1.1.0-mc26.3.jar",
-          "dosya": "swift-dimension-fabric-1.1.0-mc26.3.jar",
-          "sha256": "0154c0f6544027d0ccdcce6d50845d9c5073b2ca27ede1928346c62f623130d3"
-        },
-        {
-          "ad": "karımoh.jar",
-          "dosya": "karımoh.jar",
-          "sha256": "7172e22d760774d13d76ee98a988a53a2577dfe4c8b089e1579e9ffecd12ad1a"
-        },
-        {
-          "ad": "geckolib-fabric-26.3-5.5.6.jar",
-          "dosya": "geckolib-fabric-26.3-5.5.6.jar",
-          "sha256": "68e861d4dbbf0143261503a1e958833d2b9a1a4c91b4887faf28749d66fc1cf3"
+          "dosya": "paketler/1.3/CinarCraft-1.3.jar",
+          "sha256": "4ead0038c59289e66da9bdf497ada9961f21bbba86f3fb7aeb1d54a6edceaee7"
         }
       ]
     }
