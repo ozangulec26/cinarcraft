@@ -17,7 +17,7 @@ public final class SonOyun {
   if(s.isPublished()){paylas=false;return;}if(++say<40)return;paylas=false;
   if(!s.publishServer(MinecraftServer.MultiplayerScope.LAN,s.getWorldData().isAllowCommands(),HttpUtil.getAvailablePort()))mc.player.sendSystemMessage(Component.literal("Dünya çevrimiçi yapılamadı. Esc menüsünden LAN'a açmayı dene.").withStyle(ChatFormatting.RED));});}
  static void ac(Minecraft mc,Screen ust,Runnable gizle){
-  gizle.run();var y=Yonetmen.BEN;boolean harita=y.sonYereDal();if(!harita)y.uzayaCik();
+  gizle.run();var y=Yonetmen.BEN;boolean harita=y.sonYereDal();if(!harita)y.uzayaCik();y.sonra(60f,()->{}); // dünya listesi okunurken düğmeler geri gelmesin
   try{mc.getLevelSource().loadLevelSummaries(mc.getLevelSource().findLevelCandidates()).thenAcceptAsync(l->{
     LevelSummary son=null;for(LevelSummary w:l)if(!w.isDisabled()&&w.primaryActionActive()&&(son==null||w.getLastPlayed()>son.getLastPlayed()))son=w;LevelSummary w=son;
     y.sonra(harita?3.0f:1.6f,()->{if(w==null){mc.gui.setScreen(new UzayEkrani(ust,true));return;}paylas=true;say=0;mc.createWorldOpenFlows().openWorld(w.getLevelId(),()->{paylas=false;mc.gui.setScreen(new TitleScreen());});});},mc)
