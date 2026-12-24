@@ -17,6 +17,7 @@ function run(argv) {
   w.appearance = $.NSAppearance.appearanceNamed('NSAppearanceNameDarkAqua');
   w.minSize = $.NSMakeSize(1000, 680);
   var conf = $.WKWebViewConfiguration.alloc.init;
+  try { conf.mediaTypesRequiringUserActionForPlayback = 0; } catch (e) {}
   var wv = $.WKWebView.alloc.initWithFrameConfiguration(r, conf);
   wv.autoresizingMask = $.NSViewWidthSizable | $.NSViewHeightSizable;
   w.contentView = wv;

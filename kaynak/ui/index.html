@@ -1196,11 +1196,17 @@ $("#denetle").onclick=async()=>{const b=$("#denetle");b.disabled=true;b.textCont
 gIzle(false);
 
 /* tanıtım filmi: yalnız ana sayfada oynar */
-(()=>{const v=$("#film"),d=$("#filmSes"),b=$("#banner");
- const esle=()=>{v.offsetParent!==null&&!document.hidden?v.play().catch(()=>{}):v.pause()};
+(()=>{const v=$("#film"),d=$("#filmSes"),b=$("#banner");let yedek=false;
+ const gorunur=()=>v.offsetParent!==null&&!document.hidden;
+ const esle=()=>{gorunur()?v.play().catch(()=>{}):v.pause()};
+ // doğrudan akış oynamazsa filmi belleğe alıp oradan oynat
+ const yedekle=async()=>{if(yedek)return;yedek=true;try{const r=await fetch("film.mp4");if(!r.ok)throw 0;v.src=URL.createObjectURL(new Blob([await r.arrayBuffer()],{type:"video/mp4"}));v.load();esle()}catch(e){yedek=false}};
+ v.addEventListener("error",yedekle);
+ let son=-1,dur=0;setInterval(()=>{if(!gorunur())return;if(v.currentTime===son){dur++;esle();if(dur>=3)yedekle()}else dur=0;son=v.currentTime},1500);
  d.onclick=()=>{v.muted=!v.muted;d.textContent=v.muted?"Sesi aç":"Sesi kapat";d.setAttribute("aria-pressed",String(!v.muted));if(!v.muted)v.currentTime=0;esle()};
  new MutationObserver(esle).observe(b,{attributes:true,attributeFilter:["class"]});
  const p=$("#p-oyna");if(p)new MutationObserver(esle).observe(p,{attributes:true,attributeFilter:["class"]});
+ for(const e of ["focus","pageshow","pointerdown"])addEventListener(e,esle);
  document.addEventListener("visibilitychange",esle);esle()})();
 </script></body>
 </html>
