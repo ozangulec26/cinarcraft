@@ -24,18 +24,23 @@ public class CinarCraft {
     static String choice(String mode,List<String> ids){String pref=setting(mode,"");return ids.contains(pref)?pref:ids.isEmpty()?"":ids.get(0);}
     static void send(HttpExchange x,int code,String type,byte[] b)throws IOException{x.getResponseHeaders().set("Content-Type",type);x.sendResponseHeaders(code,b.length);try(var out=x.getResponseBody()){out.write(b);}}
     // Video parça parça istenir; WebKit bunsuz oynatmaz.
+    static final Object API_KILIT=new Object(); // API istekleri eskisi gibi sırayla işlenir
+    static final Map<String,byte[]> MEDYA=new java.util.concurrent.ConcurrentHashMap<>();
+    /** Video: istenen aralık eksiksiz verilir. Safari/WebKit kırpılmış aralıkta oynatmayı bırakır. */
     static void sendRange(HttpExchange x,String type,byte[] b)throws IOException{
-        x.getResponseHeaders().set("Accept-Ranges","bytes");
+        var h=x.getResponseHeaders();h.set("Accept-Ranges","bytes");h.set("Content-Type",type);h.set("Cache-Control","no-store");
+        long from=0,to=b.length-1L;int kod=200;
         var m=java.util.regex.Pattern.compile("bytes=(\\d*)-(\\d*)").matcher(Objects.toString(x.getRequestHeaders().getFirst("Range"),""));
-        if(!m.matches()||(m.group(1).isEmpty()&&m.group(2).isEmpty())){send(x,200,type,b);return;}
-        long from,to=b.length-1L;
-        try{if(m.group(1).isEmpty())from=Math.max(0,b.length-Long.parseLong(m.group(2)));
+        if(m.matches()&&!(m.group(1).isEmpty()&&m.group(2).isEmpty()))try{
+            if(m.group(1).isEmpty())from=Math.max(0,b.length-Long.parseLong(m.group(2)));
             else{from=Long.parseLong(m.group(1));if(!m.group(2).isEmpty())to=Math.min(to,Long.parseLong(m.group(2)));}
-        }catch(NumberFormatException e){send(x,200,type,b);return;}
-        if(from>to){x.getResponseHeaders().set("Content-Range","bytes */"+b.length);x.sendResponseHeaders(416,-1);return;}
-        to=Math.min(to,from+(1<<20)-1); // sunucu tek kollu: oynatıcı okurken arayüz istekleri beklemesin
-        x.getResponseHeaders().set("Content-Range","bytes "+from+"-"+to+"/"+b.length);
-        send(x,206,type,Arrays.copyOfRange(b,(int)from,(int)to+1));
+            if(from>to){h.set("Content-Range","bytes */"+b.length);x.sendResponseHeaders(416,-1);return;}
+            kod=206;h.set("Content-Range","bytes "+from+"-"+to+"/"+b.length);
+        }catch(NumberFormatException e){from=0;to=b.length-1L;}
+        long n=to-from+1;
+        if(x.getRequestMethod().equals("HEAD")){h.set("Content-Length",Long.toString(n));x.sendResponseHeaders(kod,-1);return;}
+        x.sendResponseHeaders(kod,n);
+        try(var out=x.getResponseBody()){out.write(b,(int)from,(int)n);}catch(IOException kapandi){/* oynatıcı bağlantıyı kesti */}
     }
     static Map<String,Object> ok(String msg){return Map.of("ok",true,"mesaj",msg);}
     static synchronized Object api(String action,JsonObject body)throws Exception{
@@ -88,14 +93,16 @@ public class CinarCraft {
             String path=x.getRequestURI().getPath().substring(prefix.length());
             if(path.startsWith("api/")){
                 if(!x.getRequestMethod().equals("POST")||!"1".equals(x.getRequestHeaders().getFirst("X-Cinar"))){send(x,403,"text/plain",new byte[0]);return;}
-                Object result;try{var body=JsonParser.parseString(new String(x.getRequestBody().readNBytes(2_000_001),StandardCharsets.UTF_8)).getAsJsonObject();result=Kesfet.api(path.substring(4),body);}
-                catch(Exception e){result=Map.of("ok",false,"mesaj",String.valueOf(e.getMessage()));}
+                Object result;synchronized(API_KILIT){try{var body=JsonParser.parseString(new String(x.getRequestBody().readNBytes(2_000_001),StandardCharsets.UTF_8)).getAsJsonObject();result=Kesfet.api(path.substring(4),body);}
+                catch(Exception e){result=Map.of("ok",false,"mesaj",String.valueOf(e.getMessage()));}}
                 send(x,200,"application/json; charset=utf-8",gson.toJson(result).getBytes(StandardCharsets.UTF_8));return;
             }
             if(path.isEmpty())path="index.html";if(!path.matches("[a-zA-Z0-9_.-]+")){send(x,404,"text/plain",new byte[0]);return;}
+            if(path.endsWith(".mp4")){byte[] v=MEDYA.get(path);if(v==null){try(var in=CinarCraft.class.getResourceAsStream("/ui/"+path)){if(in!=null)MEDYA.put(path,v=in.readAllBytes());}}if(v==null)send(x,404,"text/plain",new byte[0]);else sendRange(x,"video/mp4",v);return;}
             try(var in=CinarCraft.class.getResourceAsStream("/ui/"+path)){if(in==null){send(x,404,"text/plain",new byte[0]);return;}
-                String mime=path.endsWith(".html")?"text/html; charset=utf-8":path.endsWith(".jpg")?"image/jpeg":path.endsWith(".woff2")?"font/woff2":path.endsWith(".woff")?"font/woff":path.endsWith(".gif")?"image/gif":path.endsWith(".mp4")?"video/mp4":"image/png";if(path.endsWith(".mp4"))sendRange(x,mime,in.readAllBytes());else send(x,200,mime,in.readAllBytes());}
+                String mime=path.endsWith(".html")?"text/html; charset=utf-8":path.endsWith(".jpg")?"image/jpeg":path.endsWith(".woff2")?"font/woff2":path.endsWith(".woff")?"font/woff":path.endsWith(".gif")?"image/gif":"image/png";send(x,200,mime,in.readAllBytes());}
         }finally{x.close();}});
+        server.setExecutor(java.util.concurrent.Executors.newCachedThreadPool(r->{var t=new Thread(r,"cinar-http");t.setDaemon(true);return t;})); // video akarken arayüz beklemesin
         server.start();Guncelleme.denetle(root);String url="http://127.0.0.1:"+server.getAddress().getPort()+prefix;
         try{
             if(!Game.WIN){
