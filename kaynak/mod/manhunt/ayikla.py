@@ -13,7 +13,7 @@ for f in os.listdir(K+'/META-INF/jars'):
 for x in kal: assert os.path.exists(K+'/'+x),x
 yok=('com.dortlu.content.','com.dortlu.icerik.','com.dortlu.space.','com.dortlu.vehicle.','com.dortlu.motor.','com.dortlu.rol.','com.dortlu.GokOlayi')
 for k in('main','client'): j['entrypoints'][k]=[e for e in j['entrypoints'][k] if not e.startswith(yok)]
-j['entrypoints']['main'].insert(0,'com.dortlu.icerik.ManhuntIcerik'); j['entrypoints']['client'].append('com.dortlu.icerik.IcerikIstemci')
+j['entrypoints']['main'].insert(0,'com.dortlu.icerik.ManhuntIcerik'); j['entrypoints']['client']+=['com.dortlu.icerik.IcerikIstemci','com.dortlu.takim.TarafIstemci']; j['entrypoints']['main'].append('com.dortlu.takim.TakimSecim')
 j['name']='ÇınarCraft - Manhunt'; j['description']='Manhunt, market, şans kasaları, zar, klon ve kostümler. Skinler: Minecraft Comes Alive (MCA, GPL-3.0) oyuncu editörü.'
 json.dump(j,open(K+'/fabric.mod.json','w'),ensure_ascii=False,indent=1)
 m=json.load(open('/home/claude/mod/yeni/kaynak/dortlu.mixins.json'))

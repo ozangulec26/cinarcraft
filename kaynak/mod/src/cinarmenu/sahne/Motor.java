@@ -33,6 +33,7 @@ final class Motor {
  private GpuTexture beyazT;GpuTextureView beyaz;
  record Parca(Orgu o,GpuTextureView doku,int tur){ /** 0 opak, 1 yarı saydam, 2 gölge, 3 ekleme */ Parca(Orgu o,GpuTextureView d,boolean e){this(o,d,e?3:0);}}
  final List<Parca> parca=new ArrayList<>();
+/** geçiş: tür, r,g,b, merkez x,y,z */ float[] gecis=new float[7];
  final float[] sis={0,0,0,0};float zaman,titreme=1,kopma,warp,karart,poz=1,gokT,gokT2,gokG;
  private void hazirla(int w,int h){
   var d=RenderSystem.getDevice();
@@ -54,7 +55,7 @@ final class Motor {
   double bk=Math.sqrt(3.0e6/((double)w*h));if(bk<1){w=(int)(w*bk);h=(int)(h*bk);} // büyük ekranlarda çizim boyunu sınırla
   hazirla(w,h);var d=RenderSystem.getDevice();var ce=d.createCommandEncoder();
   ByteBuffer u=MemoryUtil.memAlloc(256);k.vp.get(0,u);k.vpi.get(64,u);u.position(128);
-  for(float f:new float[]{k.son.x,k.son.y,k.son.z,zaman,kopma,titreme,warp,karart,sis[0],sis[1],sis[2],sis[3],poz,gokT,gokT2,gokG,w,h,1f/w,1f/h})u.putFloat(f);u.position(0).limit(208);
+  for(float f:new float[]{k.son.x,k.son.y,k.son.z,zaman,kopma,titreme,warp,karart,sis[0],sis[1],sis[2],sis[3],poz,gokT,gokT2,gokG,w,h,1f/w,1f/h,gecis[1],gecis[2],gecis[3],gecis[0],gecis[4],gecis[5],gecis[6],0})u.putFloat(f);u.position(0).limit(240);
   GpuBufferSlice veri=ce.transientMemory().uploadGpu(u,256,GpuBuffer.USAGE_UNIFORM);MemoryUtil.memFree(u);
   List<GpuBufferSlice> yuk=new ArrayList<>();int enb=0;for(var p:parca){p.o.b.flip();yuk.add(p.o.n==0?null:ce.transientMemory().uploadGpu(p.o.b,48,GpuBuffer.USAGE_VERTEX));enb=Math.max(enb,p.o.n/4);}
   GpuBuffer dg=dortgenler(enb);

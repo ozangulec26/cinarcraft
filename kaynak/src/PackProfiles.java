@@ -4,10 +4,9 @@ import java.io.*;import java.nio.file.*;import java.util.*;
 /** Versioned packs share the game cache, but never their mods, saves or settings. */
 final class PackProfiles {
  static final List<String> IDS=List.of("manhunt","rpg");
- /** Eski 1.3 kullanıcıları RPG sürümünde devam eder; dünyaları 1.3 klasöründe kalır. */
  static String selected(){String id=CinarCraft.setting("paket","rpg");return IDS.contains(id)?id:"rpg";}
  static String ad(String id){return id.equals("manhunt")?"ÇınarCraft - Manhunt":id.equals("rpg")?"ÇınarCraft - RPG":id;}
- static Path dir(Path root,String id){if(!IDS.contains(id))throw new IllegalArgumentException("Geçersiz paket.");return root.resolve("cinarcraft-instances").resolve(id.equals("rpg")?"1.3":id);}
+ static Path dir(Path root,String id){if(!IDS.contains(id))throw new IllegalArgumentException("Geçersiz paket.");return root.resolve("cinarcraft-instances").resolve(id);}
  static Path receipt(Path root,String id){return dir(root,id).resolve(".cinarcraft-managed.json");}
  static boolean ready(Path root,String id){
   try{JsonObject saved=Game.read(receipt(root,id));for(JsonElement e:saved.getAsJsonObject("manifest").getAsJsonArray("modlar")){
@@ -29,11 +28,13 @@ final class PackProfiles {
  static String runtime(Path root,String id)throws Exception{
   JsonObject p=entry(root,id);return "fabric-loader-"+Game.str(p,"fabric","0.20.1")+"-"+Game.str(p,"minecraft","");
  }
+ /** Yeni RPG temiz klasörde başlar: eski 1.3 klasörü ve dünyaları yerinde kalır, yalnız ayarlar ve görünüş kopyalanır. */
+ private static void ayarTasi(Path eski,Path yeni){for(String f:List.of("options.txt","config/dortlu.json","config/dortlu_gorunum.txt"))try{if(Files.isRegularFile(eski.resolve(f))){Files.createDirectories(yeni.resolve(f).getParent());Files.copy(eski.resolve(f),yeni.resolve(f));}}catch(IOException e){}}
  static void install(Path root,String id,JsonObject p)throws Exception{
   String mc=Game.str(p,"minecraft","");if(!Set.of("26.3","26.4","26.4.1").contains(mc))throw new IOException("Desteklenmeyen oyun sürümü.");
   Guncelleme.yaz("asama","indiriliyor");Guncelleme.yaz("dosya",ad(id)+" — Minecraft "+mc);
   synchronized(Kesfet.class){Kesfet.surumKur(mc,"fabric",Game.str(p,"fabric","0.20.1"));Kesfet.adim="";}
-  Path instance=dir(root,id),mods=instance.resolve("mods");Files.createDirectories(mods);
+  Path instance=dir(root,id),mods=instance.resolve("mods");if(id.equals("rpg")&&!Files.exists(instance))ayarTasi(root.resolve("cinarcraft-instances/1.3"),instance);Files.createDirectories(mods);
   Path stage=Files.createTempDirectory(instance,".update-");Set<String> keep=new HashSet<>();
   try{
    for(JsonElement e:p.getAsJsonArray("modlar")){

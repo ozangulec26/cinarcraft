@@ -16,7 +16,7 @@ public class SecimEkrani extends Screen {
   if(canli){int w=(iw-ar)/2;for(int i=0;i<2;i++){int q=i;addRenderableWidget(new Dugme(ic+i*(w+ar),ust,w,bh,(i==0?"Öndeki: ":"Arkadaki: ")+Yonetmen.canliAd(y.hayvan(i)),yer==i?Dugme.YESIL:0,-1,()->{yer=q;yenile();}));}ust+=bh+ar*2;
    kutu=new EditBox(font,ic,ust,iw,bh-2,Component.literal("Ara"));kutu.setHint(Component.literal("Canlı ara…"));kutu.setValue(ara);kutu.setResponder(s->{if(!s.equals(ara)){ara=s;kaydir=0;yenile();setFocused(kutu);}});addRenderableWidget(kutu);ust+=bh+ar;
    var tr=Locale.of("tr");l=new ArrayList<>();l.add("");for(String h:Yonetmen.canliListe())if(Yonetmen.canliAd(h).toLowerCase(tr).contains(ara.toLowerCase(tr)))l.add(h);}
-  else{l=new ArrayList<>();for(int i=0;i<Yonetmen.ISIMLER.length;i++)l.add(""+i);}
+  else{l=new ArrayList<>();int n=Yonetmen.ISIMLER.length;for(int i=0;i<n;i++){int q=(i+Yonetmen.RPG)%n;if(q!=Yonetmen.SONYER)l.add(""+q);}if(cinarmenu.sahne.SonYer.var())l.add(0,""+Yonetmen.SONYER);}
   int alt=py+ph-bh-8,w=(iw-ar-4)/2;satir=bh+ar;gor=Math.max(1,(alt-ar*2-ust)/satir);int top=(l.size()+1)/2;kaydir=Math.clamp(kaydir,0,Math.max(0,top-gor));
   for(int r=0;r<gor;r++)for(int c=0;c<2;c++){int i=(r+kaydir)*2+c;if(i>=l.size())continue;String h=l.get(i);boolean sec=canli?h.equals(y.hayvan(yer)):Integer.parseInt(h)==y.sahneNo();
    addRenderableWidget(new Dugme(ic+c*(w+ar),ust+r*satir,w,bh,canli?Yonetmen.canliAd(h):Yonetmen.ISIMLER[Integer.parseInt(h)],sec?Dugme.YESIL:0,-1,()->{if(canli)y.hayvanSec(yer,h);else y.sahneSec(Integer.parseInt(h));yenile();}));}

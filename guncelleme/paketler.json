@@ -8,7 +8,7 @@
         {
           "ad": "CinarCraft-Manhunt.jar",
           "dosya": "paketler/manhunt/CinarCraft-Manhunt.jar",
-          "sha256": "ba0cb20778a82c15434f32b111a5f6d60f98fa272889d1e931f539d506142096"
+          "sha256": "f7f71eddac6c1decdf03def7c8e24810660f1c31c6af3650b29c34e6923a6521"
         }
       ]
     },
@@ -20,12 +20,7 @@
         {
           "ad": "CinarCraft-RPG.jar",
           "dosya": "paketler/rpg/CinarCraft-RPG.jar",
-          "sha256": "35e7383ca338df6fd9f5e48e0f40c7cb14a87a1a749be6882c514c76a8f6844b"
-        },
-        {
-          "ad": "OrbitFall-1.6.7-Fabric-26.3.jar",
-          "dosya": "paketler/rpg/OrbitFall-1.6.7-Fabric-26.3.jar",
-          "sha256": "b23b650dfd9fe4c367bce5878fa1eaa2ad04f64b33e3ce626d52a29b45ca02e5"
+          "sha256": "37051bf854b41d54df41fffccde634e4a6684ff8aa55316d054aaf43c5c45968"
         }
       ]
     }

@@ -67,7 +67,8 @@ html,body{height:100%;background:#1e1e1e;color:#fff;font-family:-apple-system,"S
 #menu img{width:32px;height:32px;image-rendering:pixelated}
 /* kartlar */
 #kartlar{padding:22px 0 40px;display:flex;flex-direction:column;align-items:center;gap:18px;background:#1e1e1e}
-.kart{width:min(1100px,92%);background:#131313;display:flex;min-height:120px;border-radius:2px;overflow:hidden}
+.kart{width:min(1100px,92%);background:#131313;display:flex;min-height:190px;border-radius:2px;overflow:hidden}
+.kart.secilir{cursor:pointer}.kart.secilir:hover,.kart.secilir:focus-visible{outline:2px solid #4caf50;outline-offset:0}
 .kart .resim{width:42%;background:#2a1220 url(banner.jpg) center/cover;filter:hue-rotate(var(--h,0deg)) brightness(.75)}
 .kart .yazi{flex:1;padding:20px 26px;display:flex;flex-direction:column;justify-content:center}
 .kart h3{font-family:MC;font-size:20px;line-height:1.5;margin-bottom:8px;text-transform:uppercase}
@@ -525,96 +526,37 @@ html[data-theme="aydinlik"] #k-ara{color:#25292d}
 <script>
 const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
 let durum={}, mod="modlu";
+/* İki sürüm, iki kart */
 let NOTLAR=[
  {
-  "t": "ÇınarCraft 1.3",
-  "d": "19 Aralık 2026",
+  "id": "rpg",
+  "t": "ÇınarCraft - RPG",
+  "d": "24 Aralık 2026",
   "renk": 0,
-  "resim": "hero-1.1.png",
+  "resim": "kart-rpg.jpg",
   "m": [
-   "Minecraft 26.4 uyumu. Yeni dünya oluşturma, yerel ağ bağlantısı ve Manhunt menüsü düzeltildi.",
-   "Aether ve yeni End yapıları; Ay ve Mars dünyaları, madenler, uzay eşyaları ve roket tarifleri.",
-   "Kömürle çalışan Ford Fiesta ve iki motor. Kumarhanelerde oyun parasıyla 25–200 para bahis, para ve eşya ödülleri."
+   "Savaşçı, Okçu, Büyücü ya da Destekçi ol. Her rolün hikâyesi, 3 zırhı, silahı, 5 yeteneği ve kendi yetenek ağacı var.",
+   "Büyücü öldürdüğü yaratıklardan iskelet doğurur; Savaşçının ruh muhafızı, Okçunun kurdu, Destekçinin perisi yanında savaşır.",
+   "P ile rolünü ve ağacını aç. Yetenekler Z, X, C, V ve R tuşlarında.",
+   "“Son Oyunu Aç” son dünyanı açar ve hemen çevrimiçi yapar.",
+   "Yeni menü: Zindan, End Kapısı, Yanan Köy, Ejderha Saldırısı ve daha fazlası. “Son Kaldığın Yer” dünyanın izometrik haritasını gösterir."
   ]
  },
  {
-  "t": "ÇınarCraft 1.2 (1.2.1)",
-  "d": "14 Aralık 2026",
+  "id": "manhunt",
+  "t": "ÇınarCraft - Manhunt",
+  "d": "24 Aralık 2026",
   "renk": 0,
-  "resim": "news-1.2.1.jpg",
+  "resim": "kart-manhunt.jpg",
   "m": [
-   "Yeni araç! Ford Fiesta ile maceraya başla! Yeni gezegenler, canavarlar ve eşyalar! şimdi oyna!"
-  ]
- },
- {
-  "t": "ÇınarCraft 1.1",
-  "d": "14 Aralık 2026",
-  "renk": 0,
-  "m": [
-   "Genel arayüz güncellemesi. Para kullanımı yenilendi, mağaza yenilendi, End köylüleri güncellendi, menüler güncellendi."
-  ],
-  "resim": "news-interface-1.1.png"
- },
- {
-  "t": "ÇınarCraft 1.0",
-  "d": "11 Aralık 2026",
-  "renk": 0,
-  "m": [
-   "Görevler: /manhunt menüsündeki Görev Kitabı. Tüm kolay ya da tüm zor görevleri bitirene 30 altın.",
-   "Son şans, ödül avı, bahis (/bahis), oyun sonu ünvanları ve seyirci sabotajı (/sabotaj).",
-   "Tuzak bombaları: Sahte Elmas, Ağ Bombası, Görünmez Tuzak Kapısı.",
-   "Valkyrie Kraliçesi, Orosbular Kulübesi, Türkçe ölüm mesajları, /ts takım sohbeti.",
-   "Müzik diskleri: Meydanı Bırakmam, Felaket MC, DEHA INC. - 7777777."
-  ],
-  "resim": "news-manhunt-market.jpg"
- },
- {
-  "t": "End Güncellemesi",
-  "d": "10 Aralık 2026",
-  "renk": 0,
-  "resim": "news-end.jpg",
-  "m": [
-   "Ender Köylüleriyle takas, Ender Lordu ve End boyutuna özel ağaçlar.",
-   "Renkli Ender toprakları ve End'e uyarlanan yapılar."
-  ]
- },
- {
-  "t": "Cennet ve End güncellemesi",
-  "resim": "news-cennet-end.jpg",
-  "d": "9 Aralık 2026",
-  "renk": 40,
-  "m": [
-   "Cennet: Melekler, 4 farklı güçte Valkyrie, Zeus Arenası ve Zeus'un Şimşeği.",
-   "Güneş, Bulut Kristali ve Yıldırım cevherleri; Gök ağaçları ve odunları.",
-   "End: Ender Köylüleri (takas), Ender Lordu, renkli Ender toprakları ve ağaçları.",
-   "Kendi kasabalarımız ve Moog's yapıları cennete ve End'e uyarlandı."
-  ]
- },
- {
-  "t": "Manhunt ve marketler",
-  "resim": "news-manhunt-market.jpg",
-  "d": "8 Aralık 2026",
-  "renk": -60,
-  "m": [
-   "Takım zarı: 4-5-6 kişiye göre otomatik takım dağıtımı.",
-   "Av Pusulası, Portal Pusulası, Korkut! ve yeni iksir simgeleri.",
-   "Demirci şablonlarıyla Gökçelik, Enderit ve Seraf setleri.",
-   "Kahverengi temalı Manhunt menüleri."
-  ]
- },
- {
-  "t": "Ay Güncellemesi",
-  "d": "8 Aralık 2026",
-  "renk": 0,
-  "resim": "news-moon.jpg",
-  "m": [
-   "Ay'a yolculuk ve Ay boyutunu keşfetme."
+   "Tarafını seç: Saldıran, Ölü ya da Kaçan. Kaçanlar ejderhayı kesmeye çalışır, saldıranlar peşlerine düşer.",
+   "M menüsünde market, görevler, takım zarı, şans kasaları ve jackpot.",
+   "Ölünce oyun bitmez: kaçana yol göster, saldıranı korkut.",
+   "Klon, skinler, kostümler ve ÇınarCraft dünya oluşumu.",
+   "Aynı yeni menü: 23 arka plan, her birinin kendi geçiş animasyonu."
   ]
  }
 ];
-const YEREL_DUYURU={t:"ÇınarCraft iki sürüm oldu",d:"24 Aralık 2026",renk:0,resim:"news-1.3.png",m:["ÇınarCraft - Manhunt: takımlar, market, şans kasaları, zar, jackpot ve klon. Sade ve hızlı.","ÇınarCraft - RPG: Savaşçı, Okçu, Büyücü ve Destekçi rolleri, yetenek ağaçları, zırhlar, iskelet ordusu, cennet, gezegenler ve diğer bütün modlar.","Sürümü OYNA düğmesinin yanından seç. Eski 1.3 dünyaların RPG sürümünde duruyor."]};
-const duyuruyuBasaAl=haberler=>haberler.some(n=>n.t===YEREL_DUYURU.t)?haberler.map(n=>n.t===YEREL_DUYURU.t?YEREL_DUYURU:n):[YEREL_DUYURU,...haberler];
-NOTLAR=duyuruyuBasaAl(NOTLAR);
 const piksel=t=>t.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])).replace(/ı/g,'<span class="ii">i</span>');
 function bildir(m){const b=$("#bildirim");b.textContent=m;b.style.display="block";clearTimeout(bildir.t);bildir.t=setTimeout(()=>b.style.display="none",4500)}
 async function api(y,o){const r=await fetch("api/"+y,{method:"POST",headers:{"Content-Type":"application/json","X-Cinar":"1"},body:JSON.stringify(o||{})});return r.json()}
@@ -662,9 +604,12 @@ $("#oyna").onclick=async()=>{if(adGir.style.display==="inline"){if(!await adKayd
 $("#ram").oninput=e=>$("#ramyaz").textContent=e.target.value;
 $("#kaydet").onclick=async()=>{const r=await api("ram",{gb:Number($("#ram").value)});bildir(r.mesaj)};
 function kartlar(){
-  $("#kartlar").innerHTML=NOTLAR.map(n=>`<div class="kart"><div class="resim" style="${n.resim?'background-image:url('+n.resim+');filter:none':'--h:'+n.renk+'deg'}"></div><div class="yazi"><h3>${piksel(n.t)}</h3><p>${n.m[0]}</p><div class="tarih">${n.d}</div></div></div>`).join("");
+  $("#kartlar").innerHTML=NOTLAR.map(n=>`<div class="kart${n.id?" secilir":""}" data-id="${n.id||""}"${n.id?' role="button" tabindex="0"':""}><div class="resim" style="${n.resim?'background-image:url('+n.resim+');filter:none':'--h:'+n.renk+'deg'}"></div><div class="yazi"><h3>${piksel(n.t)}</h3><p>${n.m[0]}</p><div class="tarih">${n.d}</div></div></div>`).join("");
   const tam=NOTLAR.map(n=>`<div class="not"><div class="tarih">${n.d}</div><h3>${n.t}</h3><ul>${n.m.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
-  $("#notlist").innerHTML=tam;$("#haberlist").innerHTML=tam}
+  $("#notlist").innerHTML=tam;$("#haberlist").innerHTML=tam;
+  $$(".kart.secilir").forEach(k=>{k.onclick=()=>kartSec(k.dataset.id);k.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();kartSec(k.dataset.id)}}})}
+/* karta basınca o sürüm seçilir */
+function kartSec(id){if(mod!=="modlu")sec("modlu");const s=$("#yanSurum");if(![...s.options].some(o=>o.value===id))return;if(s.value!==id){s.value=id;s.onchange({target:s})}$("#icerik").scrollTo?.({top:0,behavior:"smooth"});bildir(paketAdi(id)+" seçildi")}
 (async()=>{kartlar();$("#kad").textContent="Adını gir";
   try{durum=await api("durum")}catch(e){}
   $("#kad").textContent=durum.kullanici||"Adını gir";applyTheme(durum.tema||"koyu",durum.solTema||durum.tema||"koyu");
@@ -1176,7 +1121,7 @@ let gHaberImza="";
 function gGoster(d){
   if(d.paketSurum){paketSurum=String(d.paketSurum).split(".").slice(0,2).join(".");if(mod==="modlu")$("#sad").textContent=paketAdi(durum.modluSurum||paketSurum);}
   if(d.surum)$("#lsurum").textContent=d.surum;
-  if(d.haberler&&d.haberler.length){const imza=JSON.stringify(d.haberler);if(imza!==gHaberImza){NOTLAR=duyuruyuBasaAl(d.haberler);try{kartlar();gHaberImza=imza}catch(e){}}}
+  if(d.haberler&&d.haberler.length){const imza=JSON.stringify(d.haberler);if(imza!==gHaberImza){NOTLAR=d.haberler;try{kartlar();gHaberImza=imza}catch(e){}}}
   const p=$("#k-ilerleme");
   if(d.asama=="indiriliyor"||d.asama=="launcher"){
     p.style.display="block";p.querySelector("b").textContent=d.asama=="launcher"?"Başlatıcı güncelleniyor":"Güncelleme indiriliyor";

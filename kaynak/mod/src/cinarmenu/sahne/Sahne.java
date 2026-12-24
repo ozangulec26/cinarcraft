@@ -15,6 +15,7 @@ public final class Sahne {
  private Sahne(String ad)throws IOException{
   this.ad=ad;byte[] h;
   if(DEV!=null&&Files.exists(DEV.resolve(ad+".csh"))){Path p=DEV.resolve(ad+".csh");zaman=Files.getLastModifiedTime(p).toMillis();h=new GZIPInputStream(Files.newInputStream(p)).readAllBytes();}
+  else if(ad.equals("sonyer"))h=new GZIPInputStream(Files.newInputStream(SonYer.DOSYA)).readAllBytes();
   else try(var in=Sahne.class.getResourceAsStream("/assets/cinarmenu/sahne/"+ad+".csh")){h=new GZIPInputStream(in).readAllBytes();}
   ByteBuffer b=ByteBuffer.wrap(h).order(ByteOrder.LITTLE_ENDIAN);b.position(4);byte[] j=new byte[b.getInt()];b.get(j);bilgi=JsonParser.parseString(new String(j,"UTF-8")).getAsJsonObject();
   List<String> tx=new ArrayList<>();int nt=b.getInt();for(int i=0;i<nt;i++){byte[] s=new byte[b.getShort()];b.get(s);tx.add(new String(s,"UTF-8"));}
