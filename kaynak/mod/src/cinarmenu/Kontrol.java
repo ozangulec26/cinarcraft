@@ -39,6 +39,7 @@ public final class Kontrol {
   new Eylem("guc4","Yetenek 4",1,"key.modsoforosbular.guc4",-1),
   new Eylem("guc5","Yetenek 5(nihai)",1,"key.modsoforosbular.guc5",-1),
   new Eylem("manhunt","Manhunt menüsü",1,"key.modsoforosbular.manhunt",4), // Back
+  new Eylem("emote","Emote çarkı",1,"key.modsoforosbular.emote",-1),
  };
  public static boolean etkin=true, tersY=false; public static float oluZon=.18f, hassasiyet=1f; public static int hareketCubuk=0, kameraCubuk=1;
  private static boolean baslatildi, varSdl; private static long pad; public static volatile boolean bagli;
@@ -60,7 +61,7 @@ public final class Kontrol {
  private static boolean b(String k,boolean d){ return AYAR.getProperty(k,""+d).equals("true"); }
  private static float f(String k,float d){ try{ return Float.parseFloat(AYAR.getProperty(k,""+d)); }catch(Exception e){ return d; } }
  public static void varsayilana(){ etkin=true; tersY=false; oluZon=.18f; hassasiyet=1f; hareketCubuk=0; kameraCubuk=1;
-   int[] vars={0,1,7,101,100,3,2,12,8,10,9,-1,6,11,13,14,-1,-1,-1,4};
+   int[] vars={0,1,7,101,100,3,2,12,8,10,9,-1,6,11,13,14,-1,-1,-1,4,-1};
    for(int i=0;i<EYLEMLER.length;i++) EYLEMLER[i].kod=vars[i]; kaydet(); }
 
  private static void sdlBaslat(){ baslatildi=true; try{

@@ -8,7 +8,7 @@
         {
           "ad": "CinarCraft-Manhunt.jar",
           "dosya": "paketler/manhunt/CinarCraft-Manhunt.jar",
-          "sha256": "cb8cae657fc37128b79bf4ec2cfeefdb93bf21be287718943e610d357b9b837d"
+          "sha256": "301d8de8c9cd1dcfd8972a330d8df96d694ec2ff6f7523985a12e1a7cd9720bc"
         }
       ]
     },
@@ -20,7 +20,7 @@
         {
           "ad": "CinarCraft-RPG.jar",
           "dosya": "paketler/rpg/CinarCraft-RPG.jar",
-          "sha256": "8bda7a3586ebd4a328b1f9a3321fd6d1390d6418d40091a25da4ecb0d8c0df9d"
+          "sha256": "63a6e85c2703c5796430efd8bd2c77447c749f605e09ce7795aed0f2076e40be"
         }
       ]
     }

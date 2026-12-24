@@ -7,8 +7,8 @@ for r in ('jar','yeni/cik','rpg/cik'):
         if 'src_ek' in d or 'resourcepacks' in d: continue
         for f in fs:
             if f.endswith('.class'): C[os.path.relpath(os.path.join(d,f),r)[:-6]]=os.path.join(d,f)
-MIX='CinarTitleMixin CinarSplash SettingsButtons SettingsSliders PlayerSkinMixin PublishMixin HideNameMixin SkinWidgetCapeMixin DarkLabelMixin PencereBaslikMixin OnizlemeSkinMixin SohbetFiltreMixin MenuArkaMixin GirisKameraMixin GirisArayuzMixin GirisGizleMixin BukModelMixin HareketDurumMixin HareketToplaMixin HareketModelMixin RolHasarMixin'.split()
-MAIN=['com.dortlu.rol.RolMod','com.dortlu.rpg.RpgMod']; CL=['com.dortlu.DortluMod','com.dortlu.gorunum.GorunumIstemci','cinarmenu.Layout','com.dortlu.wifi.WifiLan','com.dortlu.rol.RolIstemci']
+MIX='CinarTitleMixin CinarSplash SettingsButtons SettingsSliders PlayerSkinMixin PublishMixin HideNameMixin SkinWidgetCapeMixin DarkLabelMixin PencereBaslikMixin OnizlemeSkinMixin SohbetFiltreMixin MenuArkaMixin GirisKameraMixin GirisArayuzMixin GirisGizleMixin BukModelMixin HareketDurumMixin HareketToplaMixin HareketModelMixin RolHasarMixin EmoteExtractMixin EmoteSubmitMixin'.split()
+MAIN=['com.dortlu.rol.RolMod','com.dortlu.rpg.RpgMod','com.dortlu.emote.EmoteMod']; CL=['com.dortlu.DortluMod','com.dortlu.gorunum.GorunumIstemci','cinarmenu.Layout','com.dortlu.wifi.WifiLan','com.dortlu.rol.RolIstemci','com.dortlu.motor.EmoteIstemci']
 def ref(n):
     b=open(C[n],'rb').read(); s=[x.decode() for x in re.findall(rb'[A-Za-z_][\w/$]+',b)]; return {x for y in s for x in (y,y[1:]) if x in C}
 g=set(); q=[x.replace('.','/') for x in MAIN+CL]+['com/dortlu/mixin/'+m for m in MIX]
@@ -19,7 +19,7 @@ while q:
     assert n in C,n; g.add(n)
     for m in ref(n)|{k for k in C if k.startswith(n+'$')}:
         if m not in g: kim.setdefault(m,n); q.append(m)
-yasak=[n for n in g if re.search(r'Market|Manhunt|Jackpot|ChestLoot|CinarRoll|Gorev|Para(Hud|Kayit|Payload)|Closet|Tuzak|Bounty|icerik/|/space/|vehicle|motor/|couchcraft|Spectator|FunServer|FunClient',n)]
+yasak=[n for n in g if not re.search(r'motor/(EmoteWheelScreen|EmoteIstemci)',n) and re.search(r'Market|Manhunt|Jackpot|ChestLoot|CinarRoll|Gorev|Para(Hud|Kayit|Payload)|Closet|Tuzak|Bounty|icerik/|/space/|vehicle|motor/|couchcraft|Spectator|FunServer|FunClient',n)]
 for n in yasak: print('YASAK',n,'<-',kim.get(n))
 if yasak: sys.exit(1)
 if os.path.exists(K): os.rename(K,K+'_'+str(int(os.path.getmtime(K)*1000)))
@@ -33,10 +33,11 @@ for t in('gorunum','kanat','pelerin','gui'): kop('jar/'+A+'textures/'+t,f'{K}/{A
 kop('jar/resourcepacks',f'{K}/resourcepacks') if 0 else None
 S='yeni/kaynak/'+A
 for t in('sekil','textures/entity/zirh','textures/entity/yaratik','textures/item/rol','models/item/rol'): kop(S+t,f'{K}/{A}{t}')
+for t in('emotes','sounds/emote'): kop('jar/'+A+t,f'{K}/{A}{t}')
 for f in glob.glob(S+'items/*.json'):
     if re.match(r'(savasci|okcu|buyucu|destekci)_',os.path.basename(f)): kop(f,f'{K}/{A}items/{os.path.basename(f)}')
 for l in('en_us','tr_tr'):
-    j=json.load(open(f'{S}lang/{l}.json')); j={k:v for k,v in j.items() if re.search(r'(savasci|okcu|buyucu|destekci)_|yoldas_|\.guc\d|\.agac$|orosbular\.rol$',k)}; p=f'{K}/{A}lang/{l}.json'; os.makedirs(os.path.dirname(p),exist_ok=True); json.dump(j,open(p,'w'),ensure_ascii=False)
+    j=json.load(open(f'{S}lang/{l}.json')); j={k:v for k,v in j.items() if re.search(r'(savasci|okcu|buyucu|destekci)_|yoldas_|\.guc\d|\.agac$|orosbular\.rol$|emote|kisayollar',k)}; p=f'{K}/{A}lang/{l}.json'; os.makedirs(os.path.dirname(p),exist_ok=True); json.dump(j,open(p,'w'),ensure_ascii=False)
 json.dump({'layers':{'wings':[{'texture':'minecraft:elytra'}]}},open((os.makedirs(f'{K}/{A}equipment',exist_ok=True) or f'{K}/{A}equipment/gokcelik.json'),'w'))
 # eşya etiketleri: büyülenebilsin
 D=f'{K}/data/minecraft/tags/item/'; os.makedirs(D+'enchantable',exist_ok=True); R=('savasci','okcu','buyucu','destekci'); W=lambda n,l: json.dump({'replace':False,'values':['modsoforosbular:'+x for x in l]},open(D+n+'.json','w'))

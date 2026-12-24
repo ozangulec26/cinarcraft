@@ -13,7 +13,7 @@ public final class Hareket {
  private Hareket(){}
  private static float yak(float a,float b,float dt,float h){return a+(b-a)*(1-(float)Math.exp(-dt*h));}
  public static void topla(Avatar e,AvatarRenderState s){
-  float[] h=((HareketVerisi)s).cinar$hareket();D d=KIM.computeIfAbsent(e,k->new D());long n=System.nanoTime();float dt=d.t==0?.05f:Math.min(.1f,(n-d.t)/1e9f);d.t=n;
+  float[] h=((HareketVerisi)s).cinar$hareket();if(h==null)return;D d=KIM.computeIfAbsent(e,k->new D());long n=System.nanoTime();float dt=d.t==0?.05f:Math.min(.1f,(n-d.t)/1e9f);d.t=n;
   double dx=e.getX()-e.xo,dz=e.getZ()-e.zo,dy=e.getY()-e.yo,v=Math.hypot(dx,dz);boolean suda=e.isInWater()||s.isInWater,yer=e.onGround()||e.onClimbable()||suda;
   d.kosu=yak(d.kosu,e.isSprinting()&&v>.05||v>.25?1:0,dt,9);d.yur=yak(d.yur,(float)Math.min(1,v/.2),dt,12);d.hava=yak(d.hava,yer?0:1,dt,yer?16:11);d.vy=yak(d.vy,(float)dy,dt,14);
   if(yer&&!d.yerde&&d.vy<-.18f)d.inis=Math.min(1,-d.vy*1.7f);d.yerde=yer;d.inis=yak(d.inis,0,dt,7);
