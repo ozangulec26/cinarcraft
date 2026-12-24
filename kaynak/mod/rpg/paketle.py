@@ -34,6 +34,7 @@ kop('jar/resourcepacks',f'{K}/resourcepacks') if 0 else None
 S='yeni/kaynak/'+A
 for t in('sekil','textures/entity/zirh','textures/entity/yaratik','textures/item/rol','models/item/rol'): kop(S+t,f'{K}/{A}{t}')
 for t in('emotes','sounds/emote'): kop('jar/'+A+t,f'{K}/{A}{t}')
+_s=json.load(open('jar/'+A+'sounds.json')); _s={k:v for k,v in _s.items() if k.startswith('emote.')}; json.dump(_s,open(f'{K}/{A}sounds.json','w'))
 for f in glob.glob(S+'items/*.json'):
     if re.match(r'(savasci|okcu|buyucu|destekci)_',os.path.basename(f)): kop(f,f'{K}/{A}items/{os.path.basename(f)}')
 for l in('en_us','tr_tr'):
