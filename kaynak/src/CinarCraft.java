@@ -44,6 +44,8 @@ public class CinarCraft {
     }
     static Map<String,Object> ok(String msg){return Map.of("ok",true,"mesaj",msg);}
     static synchronized Object api(String action,JsonObject body)throws Exception{
+        if(action.equals("giris-durum")) return java.util.Map.of("acik",Kilit.acik());
+        if(action.equals("giris-dene")){ boolean ok=Kilit.dene(Game.str(body,"sifre","")); return java.util.Map.of("ok",ok,"mesaj",ok?"":"Şifre yanlış"); }
         if(action.startsWith("gorunus")) return Appearance.handle(PackProfiles.dir(root,PackProfiles.selected()), action, body);
         if(action.equals("guncelle-denetle")){Guncelleme.denetle(root);return Guncelleme.durum();}
         if(action.equals("guncelle-durum")) return Guncelleme.durum();
@@ -59,7 +61,7 @@ public class CinarCraft {
         }
         if(action.equals("durum")){
             var a=PackProfiles.IDS;var b=game.installed(false);var d=new HashMap<String,Object>();
-            d.put("tema",setting("theme","koyu"));d.put("solTema",setting("sidebarTheme",setting("theme","koyu")));d.put("kullanici",setting("name",""));d.put("ram",ram());d.put("modlu",a);d.put("modsuz",b);d.put("modluSurum",PackProfiles.selected());d.put("modsuzSurum",choice("modsuz",b));
+            d.put("girisAcik",Kilit.acik());d.put("tema",setting("theme","koyu"));d.put("solTema",setting("sidebarTheme",setting("theme","koyu")));d.put("kullanici",setting("name",""));d.put("ram",ram());d.put("modlu",a);d.put("modsuz",b);d.put("modluSurum",PackProfiles.selected());d.put("modsuzSurum",choice("modsuz",b));
             var bean=(com.sun.management.OperatingSystemMXBean)java.lang.management.ManagementFactory.getOperatingSystemMXBean();d.put("toplamRam",Math.max(2,bean.getTotalMemorySize()>>30));return d;
         }
         if(action.equals("ad")){String n=Game.str(body,"name","");if(!n.matches("[A-Za-z0-9_]{3,16}"))throw new IOException("3–16 harf, rakam veya alt çizgi kullanın.");save("name",n);return ok("Ad kaydedildi.");}

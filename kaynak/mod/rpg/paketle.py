@@ -52,4 +52,5 @@ json.dump(j,open(K+'/fabric.mod.json','w'),ensure_ascii=False,indent=1); kop('ja
 os.system(f'python3 manhunt/etiket.py {K}/com/dortlu/mixin/CinarTitleMixin.class "ÇınarCraft - RPG"')
 for d,s in(('yeni/src','src_ek'),('rpg/src','src_ek')): shutil.copytree(d,f'{K}/{s}',dirs_exist_ok=True)
 for f in glob.glob(K+'/src_ek/com/dortlu/Para*')+glob.glob(f'{K}/{A}textures/gui/*manhunt*'): os.remove(f)
+os.system('python3 koruma_dat.py '+K)
 print(len(g),'sınıf;',[x['file'] for x in jl]); print({k:v for k,v in j.items() if k not in('jars','entrypoints')})

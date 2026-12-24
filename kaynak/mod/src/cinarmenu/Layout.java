@@ -17,8 +17,9 @@ public class Layout implements ClientModInitializer {
  static int size(int h){return Math.clamp(Math.round(h*.064f),20,34);}
  public void onInitializeClient(){
   ClientPlayConnectionEvents.DISCONNECT.register((a,b)->dunyadan=true);
-  Giris.kur();Zindan.kur();SonOyun.kur();
+  Giris.kur();Zindan.kur();SonOyun.kur();Kontrol.kur();
   net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents.CLIENT_STARTED.register(mc->{try{net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry.replaceElement(net.minecraft.resources.Identifier.parse("fallingapart:body_status"),e->(g,d)->{if(!Zindan.acik()){e.extractRenderState(g,d);return;}g.pose().pushMatrix();g.pose().translate(46,0);e.extractRenderState(g,d);g.pose().popMatrix();});}catch(RuntimeException x){}});
+  ScreenEvents.AFTER_INIT.register((mc,s,w,h)->{if(s instanceof net.minecraft.client.gui.screens.options.OptionsScreen){Screens.getWidgets(s).add(new Dugme(w/2+158,h/6+144-6,70,20,"Kontrolcü",0,-1,()->mc.gui.setScreen(new KontrolEkrani(s))));}});
   ScreenEvents.AFTER_INIT.register((mc,s,w,h)->{if(s instanceof ConnectScreen){long t0=System.currentTimeMillis();ScreenEvents.afterExtract(s).register((q,g,mx,my,d)->{float k=1-(float)Math.exp(-(System.currentTimeMillis()-t0)/2600f);int bw=Math.min(w-40,220),x=(w-bw)/2,y=h/2-12;g.fill(x-1,y-1,x+bw+1,y+7,0xff08090b);g.fill(x,y,x+bw,y+6,0xff2b2c31);g.fill(x,y,x+Math.round(bw*k),y+6,0xff36893f);g.fill(x,y,x+Math.round(bw*k),y+2,0xff8df07f);});}if(s instanceof TitleScreen&&!mc.isDemo())diz(mc,s,w,h);});
  }
  private static void diz(Minecraft mc,Screen s,int w,int h){

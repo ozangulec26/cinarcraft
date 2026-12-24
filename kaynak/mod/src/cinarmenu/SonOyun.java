@@ -12,7 +12,7 @@ import net.minecraft.world.level.storage.LevelSummary;
 public final class SonOyun {
  private static boolean paylas;private static int say;
  private SonOyun(){}
- static void kur(){cinarmenu.sahne.SonYer.kur();ClientTickEvents.END_CLIENT_TICK.register(mc->{
+ static void kur(){SifreEkrani.kur();cinarmenu.sahne.SonYer.kur();ClientTickEvents.END_CLIENT_TICK.register(mc->{
   if(!paylas)return;var s=mc.getSingleplayerServer();if(s==null||mc.player==null){if(mc.gui.screen() instanceof TitleScreen&&!Yonetmen.BEN.mesgul()&&++say>200)paylas=false;return;}
   if(s.isPublished()){paylas=false;return;}if(++say<40)return;paylas=false;
   if(!s.publishServer(MinecraftServer.MultiplayerScope.LAN,s.getWorldData().isAllowCommands(),HttpUtil.getAvailablePort()))mc.player.sendSystemMessage(Component.literal("Dünya çevrimiçi yapılamadı. Esc menüsünden LAN'a açmayı dene.").withStyle(ChatFormatting.RED));});}

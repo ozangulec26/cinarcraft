@@ -23,9 +23,9 @@ for p in('data/minecraft','data/modsoforosbular/dimension','data/modsoforosbular
 import glob
 for r in('savasci','okcu','buyucu','destekci'):
     for f in glob.glob(K+f'/assets/modsoforosbular/items/{r}_*'): os.remove(f)
-S=K+'/data/modsoforosbular/structure'
-for f in os.listdir(S):
-    if not f.startswith('spawn_binasi'): sil('data/modsoforosbular/structure/'+f)
+# spawn binası tamamen kaldırıldı
+for f in('com/dortlu/SpawnBinasi.class','com/dortlu/SpawnKafes.class'): sil(f)
+if os.path.isdir(K+'/data/modsoforosbular/structure'): sil('data/modsoforosbular/structure')
 R=K+'/data/modsoforosbular/recipe'
 for f in os.listdir(R):
     if not f.startswith('tuzak_'): os.remove(R+'/'+f)

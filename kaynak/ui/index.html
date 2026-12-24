@@ -389,6 +389,15 @@ html[data-theme="aydinlik"] #k-ara{color:#25292d}
 .guncelleme-blok,.guncelleme-blok h3,.guncelleme-blok p{font-family:Minecraft,MC,monospace}
 .guncelleme-blok h3{font-size:18px}.guncelleme-blok p{font-size:13px;line-height:1.8;color:#bbb}
 #gdurum{display:block;margin-top:6px;color:var(--vurgu)}
+#giris-perde{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(8,9,11,.92);backdrop-filter:blur(6px)}
+#giris-perde.goster{display:flex}
+#giris-kutu{background:#14161a;border:1px solid #2a2d33;border-radius:4px;padding:30px 34px;width:330px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+#giris-kutu h2{font-family:MC,Minecraft,monospace;font-size:26px;margin:0 0 4px}
+#giris-ad{color:#8a8f98;font-size:13px;margin:0 0 18px}
+#giris-sifre{width:100%;box-sizing:border-box;background:#0c0e11;border:1px solid #3a3d44;color:#fff;border-radius:3px;padding:10px 12px;font-size:15px;margin-bottom:12px;outline:none}
+#giris-sifre:focus{border-color:#4caf50}
+#giris-btn{width:100%}
+#giris-hata{color:#ff6b5e;font-size:13px;min-height:16px;margin:10px 0 0}
 </style>
 </head>
 <body>
@@ -520,6 +529,14 @@ html[data-theme="aydinlik"] #k-ara{color:#25292d}
     </div>
   </div>
 </div>
+<div id="giris-perde"><div id="giris-kutu">
+  <img id="giris-logo" src="data:image/png;base64," alt="" style="display:none">
+  <h2>ÇınarCraft</h2>
+  <p id="giris-ad">Oyuncu</p>
+  <input id="giris-sifre" type="password" placeholder="Şifre" autocomplete="off" spellcheck="false">
+  <button id="giris-btn" class="k-btn sari">Giriş Yap</button>
+  <p id="giris-hata"></p>
+</div></div>
 <div id="bildirim"></div>
 <div id="k-perde"></div>
 <div id="k-ilerleme"><b></b><small></small><div class="k-cubuk"><i></i></div></div>
@@ -610,8 +627,16 @@ function kartlar(){
   $$(".kart.secilir").forEach(k=>{k.onclick=()=>kartSec(k.dataset.id);k.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();kartSec(k.dataset.id)}}})}
 /* karta basınca o sürüm seçilir */
 function kartSec(id){if(mod!=="modlu")sec("modlu");const s=$("#yanSurum");if(![...s.options].some(o=>o.value===id))return;if(s.value!==id){s.value=id;s.onchange({target:s})}$("#icerik").scrollTo?.({top:0,behavior:"smooth"});bildir(paketAdi(id)+" seçildi")}
+async function girisKontrol(){ try{ const r=await api("giris-durum"); if(r&&r.acik) return true; }catch(e){ return true; } // API yoksa engelleme
+  return new Promise(res=>{ const p=$("#giris-perde"),inp=$("#giris-sifre"),btn=$("#giris-btn"),ht=$("#giris-hata");
+    p.classList.add("goster"); $("#giris-ad").textContent="Oyuncu: "+(durum.kullanici||"—"); setTimeout(()=>inp.focus(),50);
+    let mesgul=false; const dene=async()=>{ if(mesgul||!inp.value){return} mesgul=true;ht.textContent="Kontrol ediliyor…";
+      try{ const r=await api("giris-dene",{sifre:inp.value}); if(r.ok){ p.classList.remove("goster"); res(true); return; } ht.textContent=r.mesaj||"Şifre yanlış"; }catch(e){ ht.textContent="Hata"; }
+      inp.value="";mesgul=false; };
+    btn.onclick=dene; inp.onkeydown=e=>{ if(e.key==="Enter")dene(); }; }); }
 (async()=>{kartlar();$("#kad").textContent="Adını gir";
   try{durum=await api("durum")}catch(e){}
+  if(durum && durum.girisAcik===false){ await girisKontrol(); }
   $("#kad").textContent=durum.kullanici||"Adını gir";applyTheme(durum.tema||"koyu",durum.solTema||durum.tema||"koyu");
   if(durum.ram){$("#ram").value=durum.ram;$("#ramyaz").textContent=durum.ram}
   if(durum.toplamRam){$("#toplam").textContent=durum.toplamRam+" GB";$("#ram").max=Math.max(2,Math.min(32,durum.toplamRam-2))}

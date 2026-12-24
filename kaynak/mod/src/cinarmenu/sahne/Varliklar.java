@@ -26,7 +26,8 @@ final class Varliklar {
  private static org.joml.Matrix4f q(org.joml.Quaternionf a){return new org.joml.Matrix4f().rotation(a);}
  private static PoseStack yer(float x,float y,float z,float yaw,float olcek){var p=new PoseStack();p.translate(x,y,z);p.scale(olcek,olcek,olcek);p.mulPose(q(Axis.YP.rotationDegrees(180-yaw)));p.scale(-1,-1,1);p.translate(0,-1.501f,0);return p;}
  private void ciz(ModelPart r,PoseStack p,Identifier t){r.render(p,o(t),0,0,-1);}
- void oyuncu(float x,float y,float z,float yaw,float t,boolean goster){
+ void oyuncu(float x,float y,float z,float yaw,float t,boolean goster){ try{ oyuncuCiz(x,y,z,yaw,t,goster); }catch(Throwable e){} }
+ private void oyuncuCiz(float x,float y,float z,float yaw,float t,boolean goster){
   if(!goster||skin==null)return;var set=Minecraft.getInstance().getEntityModels();
   if(genis==null){genis=new PlayerModel(set.bakeLayer(ModelLayers.PLAYER),false);ince=new PlayerModel(set.bakeLayer(ModelLayers.PLAYER_SLIM),true);pelerin=new PlayerCapeModel(set.bakeLayer(ModelLayers.PLAYER_CAPE));}
   os.skin=skin;os.ageInTicks=t*20;os.yRot=bakY;os.xRot=bakX;os.bodyRot=yaw;os.showHat=os.showJacket=os.showLeftPants=os.showRightPants=os.showLeftSleeve=os.showRightSleeve=os.showCape=true;os.speedValue=1;os.scale=1;os.ageScale=1;os.capeLean=4+2*(float)Math.sin(t*.9);os.capeFlap=1.5f*(float)Math.sin(t*1.7);
