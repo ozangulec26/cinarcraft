@@ -1,17 +1,10 @@
 package cinarmenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-/** 11x11 piksel simgeler (kendi çizimimiz). '#': beyaz, '+': gri */
+import net.minecraft.resources.Identifier;
+/** 16x16 renkli simgeler (kendi çizimimiz, simge_ciz.py) */
 final class Simge {
  static final int SKIN=0,ARKADAS=1,SAHNE=2,SES=3,SESSIZ=4,PATI=5;
- private static final String[][] S={
-  {"...#####...","...#+#+#...","...#####...","....###....","..#######..",".#.#####.#.",".#.#####.#.","...#####...","...##.##...","...##.##...","...##.##..."},
-  {".###...+++.",".###...+++.",".###...+++.","..#.....+..","#####.+++++","#####.+++++","#####.+++++","#####.+++++",".#.#...+.+.",".#.#...+.+.","..........."},
-  {"###########","#+++++++++#","#+++++##++#","#+++++##++#","#++#++++++#","#+###+++#+#","#+#######+#","###########","###########","###########","..........."},
-  {".....#.....","....##..#..","...###...#.","######.#.#.","######..#.#","######..#.#","######..#.#","######.#.#.","...###...#.","....##..#..",".....#....."},
-  {".....#.....","....##.....","...###.....","######+...+","######.+.+.","######..+..","######.+.+.","######+...+","...###.....","....##.....",".....#....."},
-  {"...##.##...","...##.##...","##.##.##.##","##.......##","##..###..##","...#####...","..#######..","..#######..","..#######..","...##.##...","..........."}};
- static void ciz(GuiGraphicsExtractor g,int n,int cx,int cy,int k){String[] a=S[n];int l=11,r=-1,t=11,d=-1;for(int y=0;y<11;y++)for(int x=0;x<11;x++)if(a[y].charAt(x)!='.'){l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);d=Math.max(d,y);}
-  int x0=cx-(l+r+1)*k/2,y0=cy-(t+d+1)*k/2; // çizimin gerçek sınırlarına göre ortala
-  for(int y=0;y<11;y++)for(int x=0;x<11;){char c=a[y].charAt(x);int e=x+1;while(e<11&&a[y].charAt(e)==c)e++;if(c!='.'){g.fill(x0+x*k+1,y0+y*k+1,x0+e*k+1,y0+y*k+k+1,0x80000000);}x=e;}
-  for(int y=0;y<11;y++)for(int x=0;x<11;){char c=a[y].charAt(x);int e=x+1;while(e<11&&a[y].charAt(e)==c)e++;if(c!='.')g.fill(x0+x*k,y0+y*k,x0+e*k,y0+y*k+k,c=='#'?0xffffffff:0xffa8adb8);x=e;}}
+ private static final Identifier[] D=new Identifier[6];
+ static{String[] a={"skin","arkadas","sahne","ses","sessiz","pati"};for(int i=0;i<6;i++)D[i]=Identifier.parse("cinarmenu:textures/simge/"+a[i]+".png");}
+ static void ciz(GuiGraphicsExtractor g,int n,int cx,int cy,int k){int b=k>1?24:16,x=cx-b/2,y=cy-b/2;g.blit(D[n],x,y,x+b,y+b,0,1,0,1);}
 }

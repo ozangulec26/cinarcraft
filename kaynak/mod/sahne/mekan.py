@@ -43,6 +43,7 @@ def cam(D,x,z,y0,h,kar,cap=3,ad='spruce',r=None):
             if v[0]==ad+'_leaves' and abs(a-x)<=cap and abs(c-z)<=cap and (a,b+1,c) not in D.b and r.random()<.86:D.koy(a,b+1,c,'snow','layers=%d'%(1+r.integers(0,3)))
 def masa(D,x,y,z,ag='spruce',fener=True):
     """onu +z'ye bakan masa: x..x+3"""
+    return None  # masa + bilgisayar arayüzden kaldırıldı
     for a in(x,x+2):D.koy(a,y,z,'barrel','facing=south,open=false')
     D.kutu((x-.08,y+1,z-.05),(x+3.08,y+1.13,z+1.12),'block/stripped_%s_log'%('oak' if ag=='oak' else 'spruce'))
     X=x+1.05;D.kutu((X-.4,y+1.13,z+.3),(X+.5,y+1.18,z+.7),'block/black_concrete');D.kutu((X-.03,y+1.18,z+.38),(X+.13,y+1.5,z+.48),'block/black_concrete')

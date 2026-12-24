@@ -161,7 +161,7 @@ def kur(D,ad,cams,N=192,sicrama=3,gunes=((0,1,0),.02,(0,0,0)),gok=((0,0,0),(0,0,
         pb,ww=a,b
     pb=pb/ww
     with open(f'cikti/{ad}.csh','wb') as g:
-        fo=gzip.GzipFile(fileobj=g,mode='wb',mtime=0);W=fo.write;W(b'CSH1');js=json.dumps(bilgi or {}).encode();W(struct.pack('<i',len(js)));W(js)
+        fo=gzip.GzipFile(fileobj=g,mode='wb',mtime=0);W=fo.write;W(b'CSH1');js=json.dumps({k:v for k,v in (bilgi or {}).items() if v is not None}).encode();W(struct.pack('<i',len(js)));W(js)
         W(struct.pack('<i',len(tx)))
         for t in tx:W(struct.pack('<h',len(t)));W(t.encode())
         W(struct.pack('<i',len(F)));i=0

@@ -56,23 +56,7 @@ for z in(-3,-2):
     for y in range(0,3):D.koy(-7,y,z,'bookshelf')
 D.koy(-7,3,-3,'potted_fern');D.koy(-7,3,-2,'lantern','hanging=false,waterlogged=false');D.isik((-6.5,3.28,-1.5),(7,3.6,1.3),.12)
 D.koy(-5,4,-4,'potted_azalea_bush');D.b.pop((-5,4,-4));
-# masa: fici ayaklar + sarikiz ustu
-for x in(-3,2):D.koy(x,0,-4,'barrel','facing=south,open=false')
-D.kutu((-3.1,1.0,-4),(3.1,1.14,-2.72),'block/stripped_oak_log')
-D.kutu((-1.95,.72,-3.98),(1.95,1.0,-3.6),'block/spruce_planks')
-# kasa (bilgisayar)
-D.kutu((1.05,.0,-3.92),(1.62,.95,-2.95),{'*':'block/black_concrete','south':'block/gray_concrete'})
-D.kutu((1.12,.83,-2.95),(1.55,.87,-2.93),'block/white_concrete',emis=(.2,2.2,3.2),yuzler='south');D.kutu((1.12,.12,-2.95),(1.55,.16,-2.93),'block/white_concrete',emis=(2.6,.4,3.0),yuzler='south')
-D.isik((1.33,.85,-2.8),(.05,.5,.75),.1,0);D.isik((1.33,.14,-2.8),(.6,.08,.7),.1,0)
-# ekran
-D.kutu((-1.05,1.14,-3.55),(-.15,1.2,-3.15),'block/black_concrete');D.kutu((-.68,1.2,-3.5),(-.52,1.5,-3.4),'block/black_concrete')
-D.kutu((-1.45,1.42,-3.4),(.25,2.44,-3.3),'block/black_concrete')
-for sx in(-1.1,-.6,-.1):
-    for sy in(1.7,2.15):D.isik((sx,sy,-3.2),(.16,.13,.42),.12,0)
-D.kutu((-1.2,1.14,-3.05),(-.15,1.18,-2.78),'block/gray_concrete')
-D.kutu((.02,1.14,-3.0),(.15,1.19,-2.82),'block/light_gray_concrete')
-# masa ustu
-D.model((1.55,1.14,-3.85),'lantern','hanging=false,waterlogged=false',olcek=1.0);D.isik((2.05,1.42,-3.35),(9,4.8,1.8),.13)
+# masa + bilgisayar arayüzden kaldırıldı
 D.model((-3.0,1.14,-3.95),'potted_red_tulip',olcek=.95);D.model((-2.35,1.14,-3.75),'candle','candles=3,lit=true,waterlogged=false',olcek=.85);D.isik((-1.92,1.75,-3.32),(1.5,.75,.25),.05)
 D.model((.45,1.14,-3.75),'cake','bites=2',olcek=.55)
 # raf
@@ -129,6 +113,6 @@ TI=(.35,.06,.75);KU=(-1.35,.06,-.35)
 # pencereden ay isigi
 for sx in(4.5,5.5):
     for sy in(1.6,2.6,3.4):D.isik((sx,sy,-4.2),(.22,.42,1.0),.4,0)
-bilgi=dict(ad='Sıcak Oda',gok=0,sis=[.02,.015,.02,.0],kam=[[.35,2.15,6.6],[.45,1.72,-3.0],46],yakin=[[2.1,1.72,3.0],[2.45,1.45,0],40],ekran=[[-.6,1.93,-1.9],[-.6,1.93,-3.3],38],monitor=[-1.38,1.49,.18,2.37,-3.29],oyuncu=[*PL,-8],tilki=[*TI,62],kurt=[*KU,-28],atesler=[],fenerler=[[1.5,4.32,-.5],[-3.5,4.32,.5],[2.05,1.42,-3.35],[6.5,1.28,1.5],[-6.5,3.28,-1.5]],mumlar=[[-1.92,1.8,-3.32],[-1.8,3.6,-3.65]],kar=0,adim='wood',golge=[.1,.35],poz=.74,toz=1,pencere=[4,1,6,4,-4.5])
+bilgi=dict(ad='Sıcak Oda',gok=0,sis=[.02,.015,.02,.0],kam=[[.35,2.15,6.6],[.45,1.72,-3.0],46],yakin=[[2.1,1.72,3.0],[2.45,1.45,0],40],ekran=[[-.6,1.93,-1.9],[-.6,1.93,-3.3],38],oyuncu=[*PL,-8],tilki=[*TI,62],kurt=[*KU,-28],atesler=[],fenerler=[[1.5,4.32,-.5],[-3.5,4.32,.5],[2.05,1.42,-3.35],[6.5,1.28,1.5],[-6.5,3.28,-1.5]],mumlar=[[-1.92,1.8,-3.32],[-1.8,3.6,-3.65]],kar=0,adim='wood',golge=[.1,.35],poz=.74,toz=1,pencere=[4,1,6,4,-4.5])
 N=int(sys.argv[1]) if len(sys.argv)>1 else 48
 kur(D,'oda',[(.35,2.15,6.6),(2.1,1.72,3.0),(-.6,1.93,-1.9)],N=N,gok=((.05,.08,.2),(.07,.11,.24),(0,0,0)),gunes=((.3,.75,-.45),.05,(.35,.5,1.0)),prob=((-7,-.7,-4.6),(6.5,5.3,7.4),.75),bilgi=bilgi)

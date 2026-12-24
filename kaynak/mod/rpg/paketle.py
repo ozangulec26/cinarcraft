@@ -19,7 +19,7 @@ while q:
     assert n in C,n; g.add(n)
     for m in ref(n)|{k for k in C if k.startswith(n+'$')}:
         if m not in g: kim.setdefault(m,n); q.append(m)
-yasak=[n for n in g if not re.search(r'motor/(EmoteWheelScreen|EmoteIstemci)',n) and re.search(r'Market|Manhunt|Jackpot|ChestLoot|CinarRoll|Gorev|Para(Hud|Kayit|Payload)|Closet|Tuzak|Bounty|icerik/|/space/|vehicle|motor/|couchcraft|Spectator|FunServer|FunClient',n)]
+yasak=[n for n in g if not re.search(r'motor/(EmoteWheelScreen|EmoteIstemci)',n) and re.search(r'Market|Manh|Jackpot|ChestLoot|CinarRoll|Gorev|Para(Hud|Kayit|Payload)|Closet|Tuzak|Bounty|icerik/|/space/|vehicle|motor/|couchcraft|Spectator|FunServer|FunClient',n)]
 for n in yasak: print('YASAK',n,'<-',kim.get(n))
 if yasak: sys.exit(1)
 if os.path.exists(K): os.rename(K,K+'_'+str(int(os.path.getmtime(K)*1000)))
@@ -49,9 +49,9 @@ for f in sorted(os.listdir('jar/META-INF/jars'))+['isocraft-0.1.1+26.3-cinar.jar
         s='yeni/kaynak/META-INF/jars/'+f if os.path.exists('yeni/kaynak/META-INF/jars/'+f) else 'jar/META-INF/jars/'+f; shutil.copy(s,K+'/META-INF/jars/'+f); jl.append({'file':'META-INF/jars/'+f})
 m=json.load(open('yeni/kaynak/dortlu.mixins.json')); m['client']=[x for x in m['client'] if x in MIX]; m['mixins']=[x for x in m['mixins'] if x in MIX]; assert len(m['client'])+len(m['mixins'])==len(MIX),set(MIX)-set(m['client'])-set(m['mixins']); json.dump(m,open(K+'/dortlu.mixins.json','w'),indent=1)
 j=json.load(open('yeni/kaynak/fabric.mod.json')); j['jars']=jl; j.pop('icon',None); j['authors']=['modsoforosbular']; j['mixins']=['dortlu.mixins.json']; j['entrypoints']={'main':MAIN,'client':CL}; j['name']='ÇınarCraft - RPG'; j['description']='Dört rol, yetenek ağaçları, zırhlar ve yoldaşlar.'; j.pop('accessWidener',None) if not os.path.exists('jar/'+str(j.get('accessWidener'))) else None
-json.dump(j,open(K+'/fabric.mod.json','w'),ensure_ascii=False,indent=1); kop('jar/NOTICE.txt',K+'/NOTICE.txt')
-os.system(f'python3 manhunt/etiket.py {K}/com/dortlu/mixin/CinarTitleMixin.class "ÇınarCraft - RPG"')
+json.dump(j,open(K+'/fabric.mod.json','w'),ensure_ascii=False,indent=1); open(K+'/NOTICE.txt','w').write(''.join(l for l in open('jar/NOTICE.txt') if 'Falling Apart' not in l))
+os.system(f'python3 rpg/etiket.py {K}/com/dortlu/mixin/CinarTitleMixin.class "ÇınarCraft - RPG"')
 for d,s in(('yeni/src','src_ek'),('rpg/src','src_ek')): shutil.copytree(d,f'{K}/{s}',dirs_exist_ok=True)
-for f in glob.glob(K+'/src_ek/com/dortlu/Para*')+glob.glob(f'{K}/{A}textures/gui/*manhunt*'): os.remove(f)
+for f in glob.glob(K+'/src_ek/com/dortlu/Para*')+glob.glob(f'{K}/{A}textures/gui/*manh*'): os.remove(f)
 os.system('python3 koruma_dat.py '+K)
 print(len(g),'sınıf;',[x['file'] for x in jl]); print({k:v for k,v in j.items() if k not in('jars','entrypoints')})

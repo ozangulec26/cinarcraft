@@ -52,7 +52,7 @@ public final class Uzay {
   if(!acik)return;dogus=Math.min(1,dogus+dt*.8f);kay+=(sayfa-kay)*Math.min(1,dt*5);o.sifirla();is.sifirla();Kamera k=Y.kam;var w=net.minecraft.client.Minecraft.getInstance().getWindow();float oran=w.getWidth()/(float)Math.max(1,w.getHeight());
   // sabit uzay çerçevesi: kameranın uzaydaki asıl konumu
   float[] c=taban;Gezegen us=null;float en=9;
-  float lx=-.55f,ly=.55f,lz=.63f;
+  float lx=-.55f,ly=.55f,lz=.63f;float[] H=Yonetmen.HAVA[Math.max(0,Y.sahneNo())];float hr=.62f+.38f*H[1],hg=.62f+.38f*H[2],hb=.62f+.38f*H[3],alt=.30f;
   for(int i=0;i<liste.size();i++){Gezegen g=liste.get(i);float[] s=YER[i%SAYFA];float sx=s[0]+((i/SAYFA)-kay)*26;if(Math.abs(sx)>30){g.gorunur=false;continue;}
    float e=1-(float)Math.pow(1-Math.max(0,Math.min(1,dogus*1.7f-(i%SAYFA)*.1f)),3);g.x=c[0]+sx;g.y=c[1]+s[1]+.16f*(float)Math.sin(Y.zaman*.6+i*1.7);g.z=c[2]-s[2]-(1-e)*30;
    g.vurgu+=((g==ustunde?1:0)-g.vurgu)*Math.min(1,dt*9);g.don+=dt*(g.hizD+g.vurgu*.7f);float b=g.boy*(1+.13f*g.vurgu)*Math.max(.01f,e);
@@ -60,7 +60,7 @@ public final class Uzay {
    if(g.tur==ARTI){cy=(float)Math.cos(Math.sin(Y.zaman*.8)*.5);sy=(float)Math.sin(Math.sin(Y.zaman*.8)*.5);ex=ez=0;}
    float cx=(float)Math.cos(ex),sX=(float)Math.sin(ex),cz=(float)Math.cos(ez),sz=(float)Math.sin(ez);float[] M={cz*cy+sz*sX*sy,-sz*cx,-cz*sy+sz*sX*cy,sz*cy-cz*sX*sy,cz*cx,-sz*sy-cz*sX*cy,cx*sy,sX,cx*cy};
    float[] v=g.yuz;boolean yildiz=g.tur==YILDIZ;
-   for(int q=0;q<v.length;q+=20){float nx=M[0]*v[q+12]+M[1]*v[q+13]+M[2]*v[q+14],ny=M[3]*v[q+12]+M[4]*v[q+13]+M[5]*v[q+14],nz=M[6]*v[q+12]+M[7]*v[q+13]+M[8]*v[q+14];float d=Math.max(0,nx*lx+ny*ly+nz*lz),am=.07f+.05f*(ny*.5f+.5f)+.10f*g.vurgu,pr=v[q+18];float ar=am*.75f+d*1.55f,ag=am*.9f+d*1.45f,ab=am*1.6f+d*1.3f;if(pr>0){ar=ag=ab=yildiz?2.1f+.35f*(float)Math.sin(Y.zaman*2+q*.01):2.2f;}if(!g.etkin){ar*=.35f;ag*=.35f;ab*=.35f;}
+   for(int q=0;q<v.length;q+=20){float nx=M[0]*v[q+12]+M[1]*v[q+13]+M[2]*v[q+14],ny=M[3]*v[q+12]+M[4]*v[q+13]+M[5]*v[q+14],nz=M[6]*v[q+12]+M[7]*v[q+13]+M[8]*v[q+14];float d=Math.max(0,nx*lx+ny*ly+nz*lz),am=.07f+.05f*(ny*.5f+.5f)+.10f*g.vurgu,pr=v[q+18];float ar=am*.75f+d*1.55f,ag=am*.9f+d*1.45f,ab=am*1.6f+d*1.3f;ar=ar*hr+alt*H[1]*Math.max(0,-ny);ag=ag*hg+alt*H[2]*Math.max(0,-ny);ab=ab*hb+alt*H[3]*Math.max(0,-ny);if(pr>0){ar=ag=ab=yildiz?2.1f+.35f*(float)Math.sin(Y.zaman*2+q*.01):2.2f;}if(!g.etkin){ar*=.35f;ag*=.35f;ab*=.35f;}
     for(int t=0;t<12;t+=3){float px=v[q+t]*b,py=v[q+t+1]*b,pz=v[q+t+2]*b;o.kose(g.x+M[0]*px+M[1]*py+M[2]*pz,g.y+M[3]*px+M[4]*py+M[5]*pz,g.z+M[6]*px+M[7]*py+M[8]*pz,t==3||t==6?1:0,t>=6?1:0,ar,ag,ab,0,0,0,v[q+15],v[q+16],v[q+17],.1f);}}
    // hale ve kıvılcımlar
    float hal=g.tur==YILDIZ?.55f:.0f;hal+=g.vurgu*.16f;if(hal>.01f)hale(k,g.x,g.y,g.z,b*3.6f,hal*1.5f,yildiz?1f:.35f,yildiz?.8f:.6f,yildiz?.45f:1f);
@@ -69,7 +69,7 @@ public final class Uzay {
    if(gidilen==null&&g.gorunur&&dogus>.6f){double dx=(farX-p[0])*oran,dy=farY-p[1],u=Math.hypot(dx,dy);if(u<g.gorunR&&u<en){en=(float)u;us=g;}}}
   ustunde=gidilen!=null?gidilen:us;
   // başıboş küçük bloklar ve kayan yıldız
-  for(int i=0;i<26;i++){float a=i*37.1f;float X=c[0]+((a*7.3f)%44)-22,Yy=c[1]+((a*3.1f)%18)-9+.3f*(float)Math.sin(Y.zaman*.5+i),Z=c[2]-9-((a*5.7f)%24);float s=.05f+.05f*(i%4);o.kup(X,Yy,Z,s,.45f,.42f,.6f,.22f+.12f*(i%3));}
+  for(int i=0;i<26;i++){float a=i*37.1f;float X=c[0]+((a*7.3f)%44)-22,Yy=c[1]+((a*3.1f)%18)-9+.3f*(float)Math.sin(Y.zaman*.5+i),Z=c[2]-9-((a*5.7f)%24);float s=.05f+.05f*(i%4);o.kup(X,Yy,Z,s,.25f+.35f*H[1],.25f+.35f*H[2],.25f+.35f*H[3],.22f+.12f*(i%3));}
   float ks=(Y.zaman%7f)/1.1f;if(ks<1)for(int i=0;i<16;i++){float t=ks-i*.012f;if(t<0)continue;is.kareIsik(k,c[0]-14+30*t,c[1]+9-7*t,c[2]-22,.10f*(1-i/16f),1.6f*(1-i/16f)*(1-ks),.8f,.9f,1);}
   m.parca.add(new Motor.Parca(o,null,false));if(is.n>0)m.parca.add(new Motor.Parca(is,null,true));
  }

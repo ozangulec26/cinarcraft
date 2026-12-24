@@ -13,7 +13,7 @@ import java.util.*;
  */
 public class Guncelleme {
     static final String DEPO = System.getProperty("cinarcraft.updateBase", "https://raw.githubusercontent.com/ozangulec26/cinarcraft/main/guncelleme/");
-    static final String SURUM = "1.4.2"; // bu başlatıcının sürümü
+    static final String SURUM = "1.4.3"; // bu başlatıcının sürümü
 
     static final Map<String, Object> DURUM = Collections.synchronizedMap(new HashMap<>(Map.of("asama", "bekliyor")));
     static volatile Thread is;

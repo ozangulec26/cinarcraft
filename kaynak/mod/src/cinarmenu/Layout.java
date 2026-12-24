@@ -25,7 +25,7 @@ public class Layout implements ClientModInitializer {
  private static void diz(Minecraft mc,Screen s,int w,int h){
   var list=Screens.getWidgets(s);Map<String,Button> dg=new HashMap<>();
   for(AbstractWidget e:list)if(e instanceof Button b)dg.put(b.getMessage().getString().strip(),b);
-  String[] key={"menu.singleplayer","Manhunt","menu.multiplayer","✎","menu.options","☺","menu.quit"};Button[] a=new Button[7];
+  String[] key={"menu.singleplayer","-","menu.multiplayer","✎","menu.options","☺","menu.quit"};Button[] a=new Button[7];
   for(int i=0;i<7;i++)a[i]=dg.get(key[i].startsWith("menu.")?Component.translatable(key[i]).getString().strip():key[i]);
   if(a[0]==null||a[2]==null)return;
   for(AbstractWidget e:list)e.visible=false;
@@ -35,11 +35,11 @@ public class Layout implements ClientModInitializer {
   int top=5*bh+4*ar+ar*2+bh+ar*0,y0=Math.max(Math.round(h*.30f),Math.min(Math.round(h*.36f),h-top-16));
   Runnable gizle=()->{for(var e:yeni)e.visible=false;};
   y0=satir(yeni,new Dugme(x,y0,en,bh,"Tek Oyunculu",Dugme.YESIL,-1,()->uzaya(mc,s,true,gizle)),bh+ar);
-  y0=satir(yeni,a[1]!=null?new Dugme(x,y0,en,bh,"Manhunt",0,-1,()->bas(a[1])):new Dugme(x,y0,en,bh,"Son Oyunu Aç",0,-1,()->SonOyun.ac(mc,s,gizle)),bh+ar);
+  y0=satir(yeni,new Dugme(x,y0,en,bh,"Son Oyunu Aç",0,-1,()->SonOyun.ac(mc,s,gizle)),bh+ar);
   y0=satir(yeni,new Dugme(x,y0,en,bh,"Çok Oyunculu",0,-1,()->uzaya(mc,s,false,gizle)),bh+ar);
   y0=satir(yeni,new Dugme(x,y0,en,bh,"Yerel Çok Oyunculu",0,-1,()->mc.gui.setScreen(new WifiScreen(s))),bh+ar*2);
   Runnable skin=()->{if(a[3]==null)return;gizle.run();y.kamera(Yonetmen.Hal.YAKIN,.85f);y.sonra(.8f,()->bas(a[3]));};
-  Runnable ayar=()->{if(a[4]==null)return;gizle.run();y.kamera(Yonetmen.Hal.EKRAN,1.0f);y.sonra(1.0f,()->bas(a[4]));};
+  Runnable ayar=()->{if(a[4]==null)return;bas(a[4]);};
   Dugme[] ses=new Dugme[1];
   Object[][] sm={{"Skin ve pelerin",Simge.SKIN,skin,a[3]!=null},{"Arkadaşlar",Simge.ARKADAS,(Runnable)()->bas(a[5]),a[5]!=null},{"Arka planı değiştir",Simge.SAHNE,(Runnable)()->mc.gui.setScreen(new SecimEkrani(s,false)),true},{"Canlıları değiştir",Simge.PATI,(Runnable)()->mc.gui.setScreen(new SecimEkrani(s,true)),true}};
   int ad=1;for(Object[] o:sm)if((boolean)o[3])ad++;int no=0; // simge satırı düğmelerle aynı genişliği doldurur
@@ -52,13 +52,13 @@ public class Layout implements ClientModInitializer {
   ScreenEvents.afterExtract(s).register((sc,g,mx,my,d)->{
    Font f=mc.font;if(!y.yurumeBiliyor()&&!y.mesgul()&&y.kopma()<=0){String t="Sağ tık: karakterini istediğin yere yürüt";int tw=f.width(t);g.fill(w/2-tw/2-5,h-19,w/2+tw/2+5,h-6,0x90101014);g.text(f,t,w/2-tw/2,h-16,0xffe9e9ee,false);}
    if(yeni.stream().anyMatch(e->e.visible&&e.isMouseOver(mx,my))||y.mesgul())return;
-   String t=switch(y.nerede(mx/(double)w,my/(double)h)){case 1,2->"Sevmek için tıkla";case 4->"Ayarları aç";case 5->y.kartopuAtti?null:"Kartopu: nişan al ve tıkla";default->null;};
+   String t=switch(y.nerede(mx/(double)w,my/(double)h)){case 1,2->"Sevmek için tıkla";case 5->y.kartopuAtti?null:"Kartopu: nişan al ve tıkla";default->null;};
    if(t!=null){int tw=f.width(t),px=Math.min(mx+9,w-tw-7),py=my+8;g.fill(px-3,py-3,px+tw+3,py+10,0xb0101014);g.text(f,t,px,py-1,0xffe9e9ee,false);}
   });
   ScreenMouseEvents.allowMouseClick(s).register((sc,e)->{
    if(e.button()==com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_RIGHT&&!y.mesgul()&&yeni.stream().noneMatch(q->q.visible&&q.isMouseOver(e.x(),e.y()))){y.yurudu();y.yurut(e.x()/w,e.y()/h);return false;}
    if(e.button()!=com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT||y.mesgul()||yeni.stream().anyMatch(q->q.visible&&q.isMouseOver(e.x(),e.y())))return true;double mx=e.x()/w,my=e.y()/h;
-   switch(y.nerede(mx,my)){case 4->{ayar.run();return false;}default->{return !y.tikla(mx,my);}}
+   return !y.tikla(mx,my);
   });
   y.sesUygula();
  }

@@ -41,7 +41,7 @@ final class Canlilar implements SubmitNodeCollector {
  private final Map<Object,Orgu> opak=new LinkedHashMap<>(),yari=new LinkedHashMap<>();private final CameraRenderState kam=new CameraRenderState();
  Sahne sahne;float ambR,ambG,ambB;
  /** kadrodaki canlılar için: gerçek boy çarpanı (0 = seçilen canlı), yürünen yol, çeşit numarası */
- float kadroOlcek,adim;int cesit=-1;
+ float kadroOlcek,adim,kAlpha=1;int cesit=-1;
  @SuppressWarnings("unchecked") private static void hazir(){
   if(cizici!=null)return;try{var d=Minecraft.getInstance().getEntityRenderDispatcher();Field f=EntityRenderDispatcher.class.getDeclaredField("renderers");f.setAccessible(true);cizici=(Map<EntityType<?>,EntityRenderer<?,?>>)f.get(d);Field b=EntityRenderDispatcher.class.getDeclaredField("blockModelResolver");b.setAccessible(true);blok=(BlockModelResolver)b.get(d);}catch(ReflectiveOperationException e){throw new RuntimeException(e);}
  }
@@ -120,7 +120,7 @@ final class Canlilar implements SubmitNodeCollector {
  private static Object[] tip(RenderType r){return TIP.computeIfAbsent(r,k->{try{var m=(Map<String,?>)DOKULAR.get(DURUM.get(k));Object b=m.get("Sampler0");if(b==null)b=m.values().iterator().next();Method l=b.getClass().getDeclaredMethod("location");l.setAccessible(true);String n=k.toString().toLowerCase();return new Object[]{l.invoke(b),n.contains("eyes")||n.contains("emissive"),k.hasBlending()&&!n.contains("cutout"),n.contains("swirl")||n.contains("glint")||n.contains("shadow")};}catch(Exception e){return new Object[]{null,false,false,true};}});}
  private Orgu orgu(Identifier d,boolean isil,boolean ys,int renk){Orgu o=(ys?yari:opak).computeIfAbsent(isil?List.of(d):d,k->new Orgu());o.isikKaynak=sahne;o.tamParlak=isil;o.parlak=2.2f;o.ambR=ambR;o.ambG=ambG;o.ambB=ambB;return o;}
  @Override public OrderedSubmitNodeCollector order(int i){return this;}
- @Override public <S> void submitModel(Model<? super S> m,S s,PoseStack p,RenderType r,int l,int ov,int renk,UvMapping uv,int dis){Object[] t=tip(r);if((boolean)t[3]||(renk>>>24)<12)return;VertexConsumer o=orgu((Identifier)t[0],(boolean)t[1],(boolean)t[2],renk);if(uv!=null)o=uv.wrap(o);m.setupAnim(s);m.root().render(p,o,l,ov,renk);}
+ @Override public <S> void submitModel(Model<? super S> m,S s,PoseStack p,RenderType r,int l,int ov,int renk,UvMapping uv,int dis){Object[] t=tip(r);boolean ys=(boolean)t[2];if(kAlpha<1f){int a=Math.round(((renk>>>24)&0xff)*kAlpha);if(a<2)return;renk=(renk&0xffffff)|(a<<24);ys=true;}if((boolean)t[3]||(renk>>>24)<12)return;VertexConsumer o=orgu((Identifier)t[0],(boolean)t[1],ys,renk);if(uv!=null)o=uv.wrap(o);m.setupAnim(s);m.root().render(p,o,l,ov,renk);}
  @Override public void submitBlockModel(PoseStack p,RenderType r,List<BlockStateModelPart> k,int[] renk,int l,int ov,int dis){
   Object[] t=tip(r);if((boolean)t[3])return;Orgu o=orgu((Identifier)t[0],false,false,-1);var z=p.last();org.joml.Vector3f q=new org.joml.Vector3f(),n=new org.joml.Vector3f();
   for(var b:k)for(int d=-1;d<6;d++)for(BakedQuad g:b.getQuads(d<0?null:Direction.values()[d])){var N=g.direction();z.transformNormal(N.getStepX(),N.getStepY(),N.getStepZ(),n);for(int i=0;i<4;i++){z.pose().transformPosition(g.position(i),q);long u=g.packedUV(i);o.addVertex(q.x,q.y,q.z,-1,UVPair.unpackU(u),UVPair.unpackV(u),ov,l,n.x,n.y,n.z);}}

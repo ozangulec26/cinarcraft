@@ -58,7 +58,7 @@ public final class Sahne {
  }
  private void yuz(float[] o,int i,float w){if(w>0)for(int c=0;c<6;c++)o[c]+=w*sonda[i+c];}
  private static float kis(float f,int n){return Math.max(0,Math.min(n-1.001f,f));}
- float[] dizi(String k){return d(bilgi.getAsJsonArray(k));}
+ float[] dizi(String k){var a=bilgi.getAsJsonArray(k);return a==null?null:d(a);}
  static float[] d(JsonArray a){float[] r=new float[a.size()];for(int i=0;i<r.length;i++)r[i]=a.get(i).getAsFloat();return r;}
  float[][] dizi2(String k){var a=bilgi.getAsJsonArray(k);if(a==null)return new float[0][];float[][] r=new float[a.size()][];for(int i=0;i<r.length;i++)r[i]=a.get(i).isJsonArray()?d(a.get(i).getAsJsonArray()):new float[]{a.get(i).getAsFloat()};return r;}
  float sayi(String k,float v){return bilgi.has(k)?bilgi.get(k).getAsFloat():v;}

@@ -1,10 +1,10 @@
 {
-  "surum": "1.4.2",
+  "surum": "1.4.3",
   "modAdi": "ÇınarCraft",
   "launcher": {
-    "surum": "1.4.2",
+    "surum": "1.4.3",
     "jar": "CinarCraft.jar",
-    "jarSha": "e899c19c03e9a862c90be47f1497b1617709b2cb5bc3bd7b39ea117b38ff1621"
+    "jarSha": "232264018fe355d667779c256701ee7fa946283795997432c2e99e21fd35dad2"
   },
   "modlar": [],
   "kaldir": [
@@ -23,20 +23,6 @@
         "P ile rolünü ve ağacını aç. Yetenekler Z, X, C, V ve R tuşlarında.",
         "“Son Oyunu Aç” son dünyanı açar ve hemen çevrimiçi yapar.",
         "Yeni menü: Zindan, End Kapısı, Yanan Köy, Ejderha Saldırısı ve daha fazlası. “Son Kaldığın Yer” dünyanın izometrik haritasını gösterir."
-      ]
-    },
-    {
-      "id": "manhunt",
-      "t": "ÇınarCraft - Manhunt",
-      "d": "24 Aralık 2026",
-      "renk": 0,
-      "resim": "https://raw.githubusercontent.com/ozangulec26/cinarcraft/main/kaynak/ui/kart-manhunt.jpg",
-      "m": [
-        "Tarafını seç: Saldıran, Ölü ya da Kaçan. Kaçanlar ejderhayı kesmeye çalışır, saldıranlar peşlerine düşer.",
-        "M menüsünde market, görevler, takım zarı, şans kasaları ve jackpot.",
-        "Ölünce oyun bitmez: kaçana yol göster, saldıranı korkut.",
-        "Klon, skinler, kostümler ve ÇınarCraft dünya oluşumu.",
-        "Aynı yeni menü: 23 arka plan, her birinin kendi geçiş animasyonu."
       ]
     }
   ]

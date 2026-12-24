@@ -3,9 +3,9 @@ import java.io.*;import java.nio.file.*;import java.util.*;
 
 /** Versioned packs share the game cache, but never their mods, saves or settings. */
 final class PackProfiles {
- static final List<String> IDS=List.of("manhunt","rpg");
+ static final List<String> IDS=List.of("rpg");
  static String selected(){String id=CinarCraft.setting("paket","rpg");return IDS.contains(id)?id:"rpg";}
- static String ad(String id){return id.equals("manhunt")?"ÇınarCraft - Manhunt":id.equals("rpg")?"ÇınarCraft - RPG":id;}
+ static String ad(String id){return id.equals("rpg")?"ÇınarCraft - RPG":id;}
  static Path dir(Path root,String id){if(!IDS.contains(id))throw new IllegalArgumentException("Geçersiz paket.");return root.resolve("cinarcraft-instances").resolve(id);}
  static Path receipt(Path root,String id){return dir(root,id).resolve(".cinarcraft-managed.json");}
  static boolean ready(Path root,String id){

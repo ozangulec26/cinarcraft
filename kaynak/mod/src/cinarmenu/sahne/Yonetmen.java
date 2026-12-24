@@ -11,7 +11,7 @@ import java.io.*;import java.nio.file.*;import java.util.*;
 /** Menü sahnesinin yönetmeni: hangi sahne, kamera nerede, ne kıpırdıyor. */
 public final class Yonetmen {
  public static final Yonetmen BEN=new Yonetmen();
- public enum Hal{MENU,YAKIN,EKRAN,UZAY}
+ public enum Hal{MENU,YAKIN,UZAY}
  private static final String[] ADLAR={"oda","kuzey","kamp","sabah","nether","son","gezegen","evren","okyanus","kiraz","col","magara","yankoy","kale","istila","ejderha","kusatma","mezarlik","buyucu","taht","zindan","krallik","endkapi","sonyer"};
  public static final String[] ISIMLER={"Sıcak Oda","Kuzey Işıkları","Kamp Ateşi","Karlı Sabah","Nether","End","Yabancı Gezegen","Çarpışan Evrenler","Okyanus Dibi","Kiraz Vadisi","Çöl Gün Batımı","Kristal Mağara","Yanan Köy","Kale Köprüsü","Zombi İstilası","Ejderha Saldırısı","Kale Kuşatması","Lanetli Mezarlık","Büyücü Kulesi","Taht Odası","Zindan","Şafakta Krallık","End Kapısı","Son Kaldığın Yer"};
  public static final int SONYER=23;
@@ -85,7 +85,7 @@ public final class Yonetmen {
  private void ac(int i){Sahne y;try{y=Sahne.yukle(ADLAR[i]);}catch(RuntimeException e){if(sahne==null&&i!=0){ac(0);return;}if(sahne==null)throw e;org.slf4j.LoggerFactory.getLogger("cinarmenu").error("Sahne açılamadı",e);return;}if(sahne!=null)sahne.kapat();no=i;sahne=y;eve();tane.clear();kar=null;if(hal!=Hal.UZAY)kamera(hal,0);}
  /** kamerayı bir hâle götürür; sure=0 anında */
  public void kamera(Hal h,float sure){
-  hal=h;if(sahne==null)return;var a=sahne.bilgi.getAsJsonArray(switch(h){case YAKIN->"yakin";case EKRAN->"ekran";default->"kam";});
+  hal=h;if(sahne==null)return;var a=sahne.bilgi.getAsJsonArray(switch(h){case YAKIN->"yakin";default->"kam";});
   float[] p=Sahne.d(a.get(0).getAsJsonArray()),b=Sahne.d(a.get(1).getAsJsonArray());float f=a.get(2).getAsFloat();if(h==Hal.YAKIN){float[] o=sahne.dizi("oyuncu");for(int i=0;i<3;i++){p[i]+=yer[i]-o[i];b[i]+=yer[i]-o[i];}}if(sure<=0)kam.koy(p,b,f);else kam.git(p,b,f,sure);
  }
  public void sonra(float t,Runnable r){sonraT=t;sonra=r;}
@@ -106,6 +106,19 @@ public final class Yonetmen {
     default->{if(kopma>.22f)p(2,x,y,z,n()*5,1+3*r.nextFloat(),n()*5,.9f,s*1.4f,R,G,B,4);}}}
  }
  private boolean gecici;
+ /** son kalınan yerin gökyüzü: gündüz, gece ya da mağara (kayıttaki pozlamadan anlaşılır) */
+ private float sonGok(){float p=sahne.sayi("poz",1);return p<.8f?43:p>1.17f?44:45;}
+ /** dünya seçme ekranının havası, arka plana göre: tür, renk */
+ static final float[][] HAVA={{9,1,.75f,.35f},{1,.85f,.95f,1},{2,1,.5f,.14f},{1,1,.85f,.8f},{2,1,.42f,.12f},{3,.75f,.35f,1},{4,1,.55f,.35f},{3,.9f,.6f,1},{7,.55f,.92f,1},{8,1,.66f,.8f},{4,1,.75f,.4f},{9,.55f,.9f,1},
+  {2,1,.45f,.12f},{5,.55f,.75f,1},{1,.9f,.25f,.2f},{2,1,.38f,.08f},{2,1,.5f,.15f},{3,.3f,1,.95f},{3,.95f,.4f,1},{1,1,.8f,.35f},{3,.25f,.95f,1},{4,1,.8f,.45f},{3,.35f,1,.75f},{1,1,1,1}};
+ private void secimTozu(float dt){
+  if(hal!=Hal.UZAY||kopma<.55f||no<0)return;float[] h=HAVA[no],c=uzay.taban;int t=(int)h[0];float R=h[1],G=h[2],B=h[3];
+  for(float w=dt*(t==5?150:t==9?14:46);w>0;w--){if(w<1&&r.nextFloat()>w)break;float z=c[2]-4-16*r.nextFloat(),u=c[2]-z,x=c[0]+n()*u*1.05f,y=c[1]+n()*u*.55f,s=.012f+.022f*r.nextFloat();
+   switch(t){case 1->p(2,x,y+u*.2f,z,.25f+n()*.3f,-.7f-.5f*r.nextFloat(),n()*.2f,5,s*1.3f,R,G,B,1.1f);case 2->p(1,x,y-u*.25f,z,n()*.5f,1.1f+1.6f*r.nextFloat(),n()*.4f,3.2f,s*1.5f,R,G,B,5);
+    case 3->p(2,x,y,z,n()*.35f,.35f+.6f*r.nextFloat(),n()*.3f,4.5f,s*1.4f,R,G,B,2.6f);case 4->p(2,x-u*.4f,y,z,2.2f+2*r.nextFloat(),n()*.25f,n()*.3f,3.6f,s,R,G,B,1.3f);
+    case 5->p(11,x+1,y+u*.45f,z,-1.6f,-15-5*r.nextFloat(),0,1.1f,.011f,R,G,B,.34f);case 7->p(7,x,y-u*.25f,z,0,.9f+r.nextFloat(),0,5,s*1.9f,R,G,B,1.2f);
+    case 8->p(10,x-u*.2f,y+u*.25f,z,.7f+n()*.4f,-.6f-.4f*r.nextFloat(),n()*.3f,7,.05f+.03f*r.nextFloat(),R,G+.1f*n(),B,1);default->p(9,x,y,z,n()*.4f,n()*.2f,n()*.3f,5,s*1.5f,R,G,B,4);}}
+ }
  /** "Son Oyunu Aç": son kalınan yerin haritası açılır, kamera karaktere dalar; harita yoksa false */
  public boolean sonYereDal(){if(!SonYer.var())return false;gecici=true;hal=Hal.MENU;if(no!=SONYER){sonraki=SONYER;karartHedef=1;}dal=no==SONYER?.35f:1.15f;return true;}
  private float dal=-1;
@@ -129,7 +142,7 @@ public final class Yonetmen {
   if(donusT>=0){donusT+=dt;if(donusT>1.5f){warpHedef=0;kopmaHedef=0;kopmaHiz=.75f;}if(donusT>3){donusT=-1;var.sallama=1.9f;}}
   if(dal>0&&(dal-=dt)<=0){float[] o=yer;kam.git(new float[]{o[0]+3.4f,o[1]+4.2f,o[2]+4.6f},new float[]{o[0],o[1]+1.1f,o[2]},38,1.9f);}
   if(sonra!=null&&(sonraT-=dt)<=0){Runnable q=sonra;sonra=null;q.run();}
-  kam.tik(dt);float par=hal==Hal.EKRAN?.0f:hal==Hal.YAKIN?.10f:.24f;
+  kam.tik(dt);float par=hal==Hal.YAKIN?.10f:.24f;
   uzay.farX=mx;uzay.farY=my;yan+=((panel>0?-1.9f:0)-yan)*Math.min(1,dt*4);panel-=dt;kam.hesapla(gw/(float)gh,(float)(fx-.5)*par*2+yan,(float)(.5-fy)*par,0);
   ciz(dt,gw,gh);
   resim=motor.ciz(gw,gh,kam,new Sahne[]{sahne});return resim;
@@ -137,7 +150,7 @@ public final class Yonetmen {
  private static double kis(double v){return Math.max(0,Math.min(1,v));}
  private void ciz(float dt,int gw,int gh){
   motor.parca.clear();var m=motor;m.zaman=zaman;m.titreme=.9f+.10f*(float)Math.sin(zaman*9.1)+.07f*(float)Math.sin(zaman*23.7+1)+.05f*(float)Math.sin(zaman*41.3+2);m.kopma=kopma;m.gecis=GECIS[Math.max(0,no)];m.warp=warp;m.karart=karart;
-  float[] s=sahne.dizi("sis");System.arraycopy(s,0,m.sis,0,4);m.sis[3]*=(1-kopma);m.poz=sahne.sayi("poz",1)*(1+.4f*simsek(dt)*(1-kopma));m.gokT=sahne.sayi("gok",0);m.gokT2=4;m.gokG=Math.min(1,kopma*1.8f);
+  float[] s=sahne.dizi("sis");System.arraycopy(s,0,m.sis,0,4);m.sis[3]*=(1-kopma);m.poz=sahne.sayi("poz",1)*(1+.4f*simsek(dt)*(1-kopma));m.gokT=no==SONYER?sonGok():sahne.sayi("gok",0);m.gokT2=no==SONYER?sonGok():20+Math.max(0,no);m.gokG=Math.min(1,kopma*1.8f);
   sahne.atlas.tik(zaman);
   for(Orgu o:new Orgu[]{parcacik,isikli,kalp,ekran,top}){o.sifirla();o.isikKaynak=sahne;}
   // oyuncu
@@ -158,7 +171,6 @@ public final class Yonetmen {
   var.bitir(m);canli.bitir(m);
   if(isaret[3]>0&&kopma<=0){float q=isaret[3],R=.34f+.10f*(float)Math.sin(zaman*6)+(1-q)*.12f,y=isaret[1]+.03f;for(int i=0;i<4;i++){int n0=isikli.b.position();float a=(i&1)==0?1:0;float X=isaret[0]+(i==0?R:i==2?-R:0),Z=isaret[2]+(i==1?R:i==3?-R:0),A=i%2==0?.05f:R*.75f,B=i%2==0?R*.75f:.05f;
     for(int c=0;c<4;c++)isikli.kose(X+(c==1||c==2?A:-A),y,Z+(c>1?B:-B),.5f,.5f,1.6f*q,2.2f*q,1.5f*q,0,0,0,.75f,1,.7f,1);}}
-  ekranCiz();if(ekran.n>0&&ekranDoku!=null)m.parca.add(new Motor.Parca(ekran,ekranDoku.getTextureView(),false));
   parcaciklar(dt);
   if(hal==Hal.UZAY||kopma>.3f)uzay.ciz(this,m,dt,fx,fy);
   m.parca.add(new Motor.Parca(parcacik,null,false));m.parca.add(new Motor.Parca(top,null,false));
@@ -188,8 +200,8 @@ public final class Yonetmen {
    else if(mod==3){float a=zaman*v[5]+v[6]*6.283f;x=v[0]+v[3]*(float)Math.cos(a);z=v[2]+v[4]*(float)Math.sin(a);y+=.35f*(float)Math.sin(zaman*1.3+i);yaw=(float)Math.toDegrees(Math.atan2(v[3]*Math.sin(a),v[4]*Math.cos(a)));}
    if(mod!=3){float f=sahne.yuru.zemin(x,(kadroY[i]==0?y:kadroY[i])+1.2f,z);if(!Float.isNaN(f)&&f>y-1.5f&&f<y+3)y=f;kadroY[i]=kadroY[i]==0?y:kadroY[i]+(y-kadroY[i])*Math.min(1,dt*12);y=kadroY[i];}
    if(ol<=.02f)continue;float u=kopma*kopma*9;x+=u*(i%2==0?-.6f:.7f);y+=u*(.4f+.1f*(i%4));z-=u;
-   canli.kadroOlcek=ol*(h.equals("ender_dragon")?.62f:1);canli.adim=yol*3.1f;canli.cesit=i;
-   canli.ciz(h,x,y,z,yaw,mod==0?14*(float)Math.sin(zaman*.6+i*2.1):0,0,zaman+i*1.7f,9,yur);canli.kadroOlcek=0;canli.adim=0;canli.cesit=-1;
+   canli.kadroOlcek=(h.equals("ender_dragon")?.62f:1f);canli.kAlpha=ol;canli.adim=yol*3.1f;canli.cesit=i;
+   canli.ciz(h,x,y,z,yaw,mod==0?14*(float)Math.sin(zaman*.6+i*2.1):0,0,zaman+i*1.7f,9,yur);canli.kadroOlcek=0;canli.kAlpha=1;canli.adim=0;canli.cesit=-1;
    if(kopma<=0&&mod!=3){float e=Math.min(1.2f,Canlilar.en(h))*ol;golge(x,y,z,e*1.1f,.5f,0);}}
  }
  private static float tempo(String h){return switch(h){case "skeleton","wither_skeleton"->1.15f;case "spider","cave_spider","silverfish","endermite","cat","chicken"->1.5f;case "enderman"->1.3f;case "iron_golem","evoker","witch","magma_cube"->.75f;default->1;};}
@@ -215,7 +227,7 @@ public final class Yonetmen {
   int say=(int)sahne.sayi("kar",0);
   if(say>0&&kopma<.9f){if(kar==null){kar=new float[say][];for(int i=0;i<say;i++)kar[i]=new float[]{n()*11,r.nextFloat()*9-1,n()*12-3,.5f+r.nextFloat()*.7f,r.nextFloat()*7,.012f+.016f*r.nextFloat()};}
    for(float[] k:kar){k[1]-=dt*k[3];k[0]+=dt*(.25f+.25f*(float)Math.sin(zaman*.8+k[4]));if(k[1]<0){k[1]=8;k[0]=n()*11;}if(k[0]>11)k[0]-=22;float[] L=new float[6];parcacik.ambR=parcacik.ambG=.05f;parcacik.ambB=.08f;parcacik.kup(k[0],k[1],k[2],k[5],.95f,.97f,1,-1);}}
-  yagmur(dt);gecisTozu(dt);
+  yagmur(dt);gecisTozu(dt);secimTozu(dt);
   for(float[] a:sahne.dizi2("atesler")){if(kopma>.05f)break;if(r.nextFloat()<dt*14)p(1,a[0]+n()*.25f,a[1]+.2f,a[2]+n()*.25f,n()*.25f,.9f+r.nextFloat()*.9f,n()*.25f,1.2f+r.nextFloat(),.012f+r.nextFloat()*.012f,1,.55f,.18f,5);
    if(r.nextFloat()<dt*5)p(5,a[0]+n()*.12f,a[1]+.7f,a[2]+n()*.12f,.05f+n()*.05f,.5f,n()*.05f,2.4f,.028f,.2f,.19f,.19f,-1);}
   if(sahne.sayi("toz",0)>0&&r.nextFloat()<dt*6)p(2,n()*4,.4f+r.nextFloat()*3,n()*2.5f,n()*.05f,.02f,n()*.05f,6,.008f,1,.85f,.6f,.9f);
@@ -238,6 +250,8 @@ public final class Yonetmen {
     case 5->{float b=q.s*(1+q.yas*1.1f)*Math.min(1,q.yas*3);parcacik.kup(q.x,q.y,q.z,b*k,q.r,q.g,q.b,-1);}
     case 7->{q.x+=.25f*dt*(float)Math.sin(q.yas*5+q.s*900);float a=Math.min(1,Math.min(q.yas*3,(q.om-q.yas)));parcacik.kup(q.x,q.y,q.z,q.s*a,q.r,q.g,q.b,q.par);}
     case 8->{q.x+=.5f*dt*(float)Math.sin(q.yas*1.7+q.s*700);float f=sahne.yuru.zemin(q.x,q.y+.4f,q.z);if(f>q.y){q.y=f+.02f;q.vx=q.vy=q.vz=0;q.om=Math.min(q.om,q.yas+2);}parcacik.kare(kam,q.x,q.y,q.z,q.s*Math.min(1,k*8),q.r,q.g,q.b,1.0f);}
+    case 10->{q.x+=.6f*dt*(float)Math.sin(q.yas*1.7+q.s*700);parcacik.kare(kam,q.x,q.y,q.z,q.s*Math.min(1,Math.min(q.yas*4,k*8)),q.r,q.g,q.b,1.0f);}
+    case 11->{float X=kam.sag[0]*q.s,Z=kam.sag[2]*q.s,e=q.par;for(int i=0;i<4;i++){float yan=i==0||i==3?-1:1,ust=i>1?1:0,g=e*(1-ust);isikli.kose(q.x+X*yan+.05f*ust,q.y+.55f*ust,q.z+Z*yan,.5f,.5f,g*q.r,g*q.g,g*q.b,0,0,0,1,1,1,1);}}
     case 9->{q.vx+=n()*dt*2;q.vy+=n()*dt;q.vz+=n()*dt*2;float a=Math.max(0,(float)Math.sin(q.yas*2.6))*Math.min(1,(q.om-q.yas));parcacik.kup(q.x,q.y,q.z,q.s,q.r,q.g,q.b,q.par*a+.05f);}
     case 6->{ // kartopu
      q.vy-=8.5f*dt;top.kup(q.x,q.y,q.z,.085f,.97f,.98f,1,-1);boolean carp=q.y<sahne.sayi("yer",.05f)+.05f||q.z<-9;float[][] h={yer,yerH(0),yerH(1)};
@@ -251,10 +265,10 @@ public final class Yonetmen {
  // ---- tıklama
  private static boolean kutu(float[] i,float x,float y,float z,float e,float b){float t0=0,t1=99;float[] lo={x-e,y,z-e},hi={x+e,y+b,z+e};for(int k=0;k<3;k++){float a=(lo[k]-i[k])/i[k+3],c=(hi[k]-i[k])/i[k+3];if(a>c){float q=a;a=c;c=q;}t0=Math.max(t0,a);t1=Math.min(t1,c);}return t0<t1;}
  /** 0 yok, 1 tilki, 2 kurt, 3 oyuncu, 4 ekran, 5 kar */
- public int nerede(double mx,double my){if(sahne==null||kopma>.02f||hal==Hal.EKRAN||hal==Hal.UZAY)return 0;float[] i=kam.isin(mx,my),o=yer,e=sahne.dizi("monitor");
+ public int nerede(double mx,double my){if(sahne==null||kopma>.02f||hal==Hal.UZAY)return 0;float[] i=kam.isin(mx,my),o=yer;
   for(int q=0;q<2;q++)if(!hayvan(q).isEmpty()){float[] t=yerH(q);if(kutu(i,t[0],t[1],t[2],Canlilar.en(hayvan(q)),Canlilar.boy(hayvan(q))+.15f))return q+1;}
   if(kutu(i,o[0],o[1],o[2],.42f,1.95f))return 3;
-  float s=(e[4]-i[2])/i[5],x=i[0]+i[3]*s,y=i[1]+i[4]*s;if(s>0&&x>e[0]&&x<e[2]&&y>e[1]&&y<e[3])return 4;return sahne.sayi("kartopu",0)>0?5:0;}
+  return sahne.sayi("kartopu",0)>0?5:0;}
  public boolean kartopuAtti;
  public boolean tikla(double mx,double my){
   switch(nerede(mx,my)){
@@ -267,46 +281,13 @@ public final class Yonetmen {
  private void oksa(int i){sev[i]=0;String h=hayvan(i);kalpler(yerH(i),Canlilar.boy(h)*.95f);for(String k:new String[]{".ambient",".idle",".squirt",".jump"}){var e=net.minecraft.core.registries.BuiltInRegistries.SOUND_EVENT.getOptional(Identifier.parse("minecraft:entity."+h+k));if(e.isPresent()){ses(e.get(),.6f,1.1f);return;}}ses(SoundEvents.WOLF_WHINE_BABY,.5f,1.2f);}
  private void kalpler(float[] h,float y){for(int i=0;i<7;i++)p(3,h[0]+n()*.35f,h[1]+y+n()*.12f,h[2]+.25f+n()*.2f,n()*.18f,.75f+r.nextFloat()*.4f,.1f,1.3f+r.nextFloat()*.5f,.075f+r.nextFloat()*.03f,1,1,1,1.4f);}
  public void selam(){var.sallama=1.9f;}
- // ---- bilgisayar ekranı
- private DynamicTexture ekranDoku;private int ekranDk=-1;static final Identifier EKRAN=Identifier.parse("cinarmenu:ekran");
- private static final String[] RAKAM={"757557","262227","717747","717117","557111","747117","747757","711111","757757","757117"};
- private void ekranCiz(){
-  var t=java.time.LocalTime.now();int dk=t.getHour()*60+t.getMinute();if(ekranDk!=dk){ekranDk=dk;NativeImage i=duvarKagidi(t.getHour(),t.getMinute());if(ekranDoku==null){ekranDoku=new DynamicTexture(()->"cinar ekran",i);Minecraft.getInstance().getTextureManager().register(EKRAN,ekranDoku);}else{ekranDoku.setPixels(i);ekranDoku.upload();}}
-  float[] e=sahne.dizi("monitor");if(kopma>.0f){if(kopma>.25f)return;}
-  float a=1.15f;ekran.kose(e[0],e[3],e[4],0,0,a,a,a,0,0,0,1,1,1,.1f);ekran.kose(e[2],e[3],e[4],1,0,a,a,a,0,0,0,1,1,1,.1f);ekran.kose(e[2],e[1],e[4],1,1,a,a,a,0,0,0,1,1,1,.1f);ekran.kose(e[0],e[1],e[4],0,1,a,a,a,0,0,0,1,1,1,.1f);
- }
- private static NativeImage duvarKagidi(int sa,int dk){
-  int W=176,H=99;NativeImage o=new NativeImage(W,H,false);Random q=new Random(5);
-  double[] dag=new double[W],dag2=new double[W];for(int x=0;x<W;x++){dag[x]=74+7*Math.sin(x*.05)+4*Math.sin(x*.13+1)+2*Math.sin(x*.31);dag2[x]=84+5*Math.sin(x*.07+2)+3*Math.sin(x*.21);}
-  for(int y=0;y<H;y++)for(int x=0;x<W;x++){double k=y/(double)H,b=.5+.5*Math.sin(x*.035+y*.05+Math.sin(y*.09)*1.4);double r=.10+.20*k+.10*b*k,g=.05+.07*k+.05*b*k,bl=.28+.30*k+.10*b;
-   if(Math.hypot(x-134,y-27)<11){r=.98;g=.90;bl=.80;}else{double d=Math.hypot(x-134,y-27);r+=.35*Math.exp(-d/16);g+=.22*Math.exp(-d/16);bl+=.25*Math.exp(-d/16);}
-   if(y>dag[x]){r=.16;g=.09;bl=.33;}if(y>dag2[x]){r=.07;g=.05;bl=.17;}o.setPixel(x,y,renk(r,g,bl));}
-  for(int i=0;i<90;i++){int x=q.nextInt(W),y=q.nextInt(66);double v=.4+.6*q.nextDouble();if(Math.hypot(x-134,y-27)>13)o.setPixel(x,y,renk(v,v,v));}
-  String s=String.format("%02d:%02d",sa,dk);int px=6,x=W/2-(4*4*px/2+px)+px/2,y=34;px=3;x=W/2-(4*4+2)*px/2;
-  for(char c:s.toCharArray()){if(c==':'){kare(o,x,y+px,px);kare(o,x,y+3*px,px);x+=2*px;continue;}int[] g=RKM[c-'0'];for(int yy=0;yy<5;yy++)for(int xx=0;xx<3;xx++)if((g[yy]>>(2-xx)&1)==1)kare(o,x+xx*px,y+yy*px,px);x+=4*px;}
-  for(int xx=0;xx<W;xx++)for(int yy=H-8;yy<H;yy++)o.setPixel(xx,yy,renk(.06,.05,.12));int[] rk={0xff4caf50,0xffe0a030,0xff3f8fe0,0xffd04848,0xffb060e0};for(int i=0;i<5;i++)for(int a=0;a<5;a++)for(int b=0;b<5;b++)o.setPixel(W/2-20+i*8+a,H-7+b,rk[i]);
-  return o;
- }
- private static final int[][] RKM={{7,5,5,5,7},{2,6,2,2,7},{7,1,7,4,7},{7,1,7,1,7},{5,5,7,1,1},{7,4,7,1,7},{7,4,7,5,7},{7,1,1,1,1},{7,5,7,5,7},{7,5,7,1,7}};
- private static void kare(NativeImage o,int x,int y,int s){for(int a=0;a<s;a++)for(int b=0;b<s;b++)o.setPixel(x+a,y+b,0xffffffff);}
- private static int renk(double r,double g,double b){return 0xff000000|k(r)<<16|k(g)<<8|k(b);}private static int k(double v){return (int)(Math.max(0,Math.min(1,v))*255);}
  // ---- ekrana basma
  public void bas(GuiGraphicsExtractor g){var v=kare();g.blit(v,motor.ornek(),0,0,g.guiWidth(),g.guiHeight(),0,1,TERS?1:0,TERS?0:1);}
  static final boolean TERS=true;
- /** menü dışı ekranların arkası: ayarlarda bilgisayarın duvar kağıdı, ötekilerde sahne */
- public void arka(GuiGraphicsExtractor g){
-  if(hal!=Hal.EKRAN||kam.gidiyor()){bas(g);return;}
-  if(kagit==null){kagit=new DynamicTexture(()->"cinar kagit",buyukKagit());Minecraft.getInstance().getTextureManager().register(KAGIT,kagit);}
-  int w=g.guiWidth(),h=g.guiHeight();float a=w*9f/(h*16f),u=Math.min(a,1)*.5f,v=Math.min(1/a,1)*.5f;g.blit(KAGIT,0,0,w,h,.5f-u,.5f+u,.5f-v,.5f+v);
-  long t=System.currentTimeMillis();for(int i=0;i<46;i++){float x=(i*97.3f)%w,y=(i*53.9f)%(h*.62f);float p=.5f+.5f*(float)Math.sin(t*.0016*(1+i%4*.4)+i);int s=i%9==0?2:1;g.fill((int)x,(int)y,(int)x+s,(int)y+s,(int)(p*210)<<24|0xffffff);}
-  float k=(t%5200)/900f;if(k<1){int x=(int)(w*(.15+.6*k)),y=(int)(h*(.08+.22*k));for(int i=0;i<14;i++)g.fill(x-i*2,y-i*2*h/w,x-i*2+2,y-i*2*h/w+1,(int)(230*(1-k)*(1-i/14f))<<24|0xffffff);}
- }
+ /** menü dışı ekranların arkası: sahnenin kendisi */
+ public void arka(GuiGraphicsExtractor g){bas(g);}
  /** arka plan bulanıklaştırılmasın mı */
- public boolean net(){return hal==Hal.EKRAN||hal==Hal.UZAY;}
- private DynamicTexture kagit;private static final Identifier KAGIT=Identifier.parse("cinarmenu:kagit");
- private static NativeImage buyukKagit(){int W=480,H=270;NativeImage o=new NativeImage(W,H,false);Random q=new Random(9);double ax=372,ay=64;for(int y=0;y<H;y++)for(int x=0;x<W;x++){int X=x/3*3,Y=y/3*3;double k=Y/(double)H,b=.5+.5*Math.sin(X*.012+Y*.018+Math.sin(Y*.03)*1.5);double r=.055+.13*k+.05*b*k,g=.035+.05*k+.03*b*k,bl=.17+.24*k+.06*b,d=Math.hypot(X-ax,Y-ay);if(d<24){r=.96;g=.88;bl=.80;}else{r+=.30*Math.exp(-d/34);g+=.19*Math.exp(-d/34);bl+=.22*Math.exp(-d/34);}
-   double d1=196+17*Math.sin(X*.018)+9*Math.sin(X*.043+1)+5*Math.sin(X*.1),d2=226+12*Math.sin(X*.025+2)+7*Math.sin(X*.07);if(Y>d1){r=.105;g=.06;bl=.235;}if(Y>d2){r=.05;g=.035;bl=.125;}o.setPixel(x,y,renk(r,g,bl));}
-  for(int i=0;i<170;i++){int x=q.nextInt(W),y=q.nextInt(180);double v=.3+.6*q.nextDouble();if(Math.hypot(x-ax,y-ay)>27)o.setPixel(x,y,renk(v,v,v));}return o;}
+ public boolean net(){return hal==Hal.UZAY;}
  /** karakterin başının ekrandaki yeri (0..1) */
  public float[] basYeri(){if(sahne==null)return new float[]{.7f,.3f,1};return kam.ekran(yer[0],yer[1]+2.08f+(kopma>0?.35f*kopma:0),yer[2]);}
  public float[] ayakYeri(){if(sahne==null)return new float[]{.7f,.8f,1};return kam.ekran(yer[0],yer[1]-.05f,yer[2]);}
